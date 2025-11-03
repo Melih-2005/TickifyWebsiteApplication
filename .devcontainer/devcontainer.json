@@ -1,0 +1,25 @@
+{
+  "name": "PHP + Postgres Dev",
+  "dockerComposeFile": [
+    "../compose.yml"
+  ],
+  "service": "web",
+  "workspaceFolder": "/workspace",
+
+  "remoteUser": "devuser",
+  "updateRemoteUserUID": true,
+  "overrideCommand": false,
+
+  "shutdownAction": "stopCompose",
+  "forwardPorts": [80, 5432],
+  "initializeCommand": [".devcontainer/init-env"],
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "xdebug.php-debug"
+      ]
+    }
+  }
+}

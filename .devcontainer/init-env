@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -e
+
+if [ ! -f ".env" ]; then
+  echo "No .env found, copying from .env.example"
+  cp .env-example .env
+else
+  echo ".env already exists, skipping copy"
+fi
