@@ -6,5 +6,6 @@
     <link rel="stylesheet" href="/styles/register.css">
 </head>
 <body>
+
 </body>
 </html>

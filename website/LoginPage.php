@@ -4,6 +4,7 @@
     <title>Tickify login</title>
     <link rel="stylesheet" href="/styles/LoginPage.css">
 </head>
+
 <body class="page">
 
 <?php
@@ -75,9 +76,6 @@ function test_input($data)
             </a>
         </section>
     </div>
-
 </main>
-
-
 </body>
 </html>
