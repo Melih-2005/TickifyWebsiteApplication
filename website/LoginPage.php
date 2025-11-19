@@ -23,15 +23,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 
-function test_input($data)
+function test_input($login_credentials)
 {
     /*
-     * $data = trim($data);
-     * $data = stripslashes($data);
-     * $data = htmlspecialchars($data);
-     * return $data;
+     * $data = trim($login_credentials);
+     * $data = stripslashes($login_credentials);
+     * $data = htmlspecialchars($login_credentials);
+     * return $login_credentials;
     */
-    return htmlspecialchars(stripslashes(trim($data)));
+    return htmlspecialchars(stripslashes(trim($login_credentials)));
 }
 
 ?>
@@ -65,6 +65,17 @@ function test_input($data)
             echo $email;
             echo "<br>";
             echo $password;
+            echo "<br>";
+
+            /*
+            echo 'Client IP making the request(DSGVO konform, vertrau!): ' . $_SERVER['REMOTE_ADDR'];
+            $url = 'http://ip-api.com/php/'. $_SERVER['REMOTE_ADDR'] . '?fields=continent,country,regionName,city,district,zip,lat,lon,query';
+            $data = unserialize(file_get_contents($url));
+            foreach ($data as $key => $value) {
+                echo $key . ': ' . $value . '<br>';
+            }
+            */
+
             ?>
         </section>
         <section>
