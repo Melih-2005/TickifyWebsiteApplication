@@ -97,18 +97,6 @@ body {
     margin: 5% 0% 5% 0%;
 }
 
-dt.login-left-bullet-point {
-    padding-top: 5%;
-    font-weight: 600;
-    color: blueviolet;
-}
-
-.login-left-bullet-point-elements {
-    display: flex;
-    padding-block-start: 5%;
-    padding-inline-start: 10%;
-}
-
 
 
 /* right side's panel */
