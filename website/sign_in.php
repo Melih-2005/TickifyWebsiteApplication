@@ -93,28 +93,6 @@ function test_input($login_credentials)
                         src="https://www.radiogong.de/_default_upload_bucket/2682509/image-thumb__2682509__gallery-image/Party.e0b3a488.jpg"
                         alt="party with confettion on an organized event">
                 </div>
-                <div class="login-left-bullet-points">
-                    <dl>
-                        <dt>
-                            Discover Events
-                        </dt>
-                        <dd>
-                            - Explore a wide range of events happening around you.
-                        </dd>
-                        <dt>
-                            Easy Booking
-                        </dt>
-                        <dd>
-                            - Secure your tickets with just a few clicks.
-                        </dd>
-                        <dt>
-                            Personalized Recommendations
-                        </dt>
-                        <dd>
-                            - Get suggestions based on your interests.
-                        </dd>
-                    </dl>
-                </div>
             </section>
             <section class="login-left-stats">
 
