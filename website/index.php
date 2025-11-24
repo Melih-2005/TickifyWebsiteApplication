@@ -4,6 +4,7 @@
     <title>Project 1 - Test Page</title>
     <link rel="stylesheet" href="styles/main.css">
 </head>
+
 <body>
     <h1>Welcome to project 1</h1>
 
