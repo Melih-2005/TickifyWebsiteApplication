@@ -17,19 +17,18 @@
                 <a href="#contact">Contact Us</a>
             </nav>
             <div class="header-icons">
-                <div class="icon-btn">🔍</div>
                 <div class="icon-btn">👤</div>
                 <div class="icon-btn">🛒</div>
             </div>
         </div>
     </header>
 
-    <!-- Haupt-Container -->
+    
     <div class="container">
         
-        <!-- Suchleiste -->
+        <!-- Search Bar PHP müsst ihr machen kein bock -->
         <div class="search-box">
-            <input type="text" placeholder="Suche nach Events...">
+            <input type="text" placeholder="Search for Events...">
             <button>Search</button>
         </div>
 
@@ -37,7 +36,9 @@
         <h2 class="title">Highlights</h2>
         <div class="event-grid">
             
-            <!-- Event Karte 1 -->
+            <!-- Müssen aus der DB gezogen werden also die Bilder und infos für das event -->
+
+            <!-- Event 1 -->
             <div class="event-card">
                 <div class="event-image">🎵</div>
                 <div class="event-info">
@@ -47,7 +48,7 @@
                 </div>
             </div>
 
-            <!-- Event Karte 2 -->
+            <!-- Event 2 -->
             <div class="event-card">
                 <div class="event-image">🎸</div>
                 <div class="event-info">
@@ -57,7 +58,7 @@
                 </div>
             </div>
 
-            <!-- Event Karte 3 -->
+            <!-- Event 3 -->
             <div class="event-card">
                 <div class="event-image">🎭</div>
                 <div class="event-info">
@@ -67,7 +68,7 @@
                 </div>
             </div>
 
-            <!-- Event Karte 4 -->
+            <!-- Event 4 -->
             <div class="event-card">
                 <div class="event-image">🎪</div>
                 <div class="event-info">
@@ -85,26 +86,17 @@
             <!-- Linke Sidebar -->
             <div class="sidebar">
                 <h3>Categories</h3>
-                <div class="line"></div>
-                <div class="line"></div>
-                <div class="line"></div>
             </div>
 
             <!-- Hauptinhalt -->
             <div class="main-content">
                 <h3>Most popular events</h3>
-                <div class="line"></div>
-                <div class="line"></div>
-                <div class="line"></div>
-                <div class="line"></div>
             </div>
 
             <!-- Rechte Sidebar -->
             <div class="sidebar">
                 <h3>News</h3>
-                <div class="line"></div>
-                <div class="line"></div>
-                <div class="line"></div>
+                <p>Mo hat PR1 nicht bestanden</p>
             </div>
 
         </div>
