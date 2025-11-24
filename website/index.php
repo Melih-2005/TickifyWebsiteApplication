@@ -6,6 +6,7 @@
     <title>Tickify - Your Events, Your Tickets</title>
     <link rel="stylesheet" href="styles/home.css">
 </head>
+
 <body>
     <!-- Header -->
     <header>
