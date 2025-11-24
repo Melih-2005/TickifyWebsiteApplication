@@ -1,0 +1,29 @@
+.page {
+    border-radius: 50%;
+}
+
+.box {
+    max-width: 75%;
+    max-height: 75%;
+    margin: auto;
+    border: 2vh groove #7f00cd;
+}
+
+.upper-box {
+    padding: 20px;
+    text-align: center;
+    background: #ffbcff; /* light gray background */
+    box-shadow: 0 0 100px rgba(0, 0, 0, 1); /* soft shadow */
+
+}
+
+.lower-box {
+    padding: 20px;
+    text-align: center;
+    background: #ffbcff; /* light gray background */
+    box-shadow: 0 0 100px rgba(0, 0, 0, 1); /* soft shadow */
+}
+
+.error {
+    color: #FF0000;
+}
