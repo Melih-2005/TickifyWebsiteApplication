@@ -24,7 +24,7 @@
             <nav class="sidebar-menu">
                 <ul>
                     <li><a href="website/Provider_Personal_Information.php">Personal Details</a></li>
-                    <li><a href="#">Create Event</a></li>
+                    <li><a href="test hello :)">Create Event</a></li>
                     <li><a href="#">Previous Events</a></li>
                     <li><a href="#">Upcoming Events</a></li>
                     <li><a href="#">Sales</a></li>
