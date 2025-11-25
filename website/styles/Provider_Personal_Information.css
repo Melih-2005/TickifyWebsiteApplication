@@ -5,6 +5,8 @@
 
 /*
  * Base styles for the HTML and body elements
+ * - Set full height, remove default margin, and apply background gradient
+ * - Use Roboto as the main font
  */
 html,
 body {
@@ -16,6 +18,8 @@ body {
 
 /*
  * Main grid layout for the app
+ * - Sidebar on the left, header on top, main content center, footer at bottom
+ * - Uses CSS Grid for responsive structure
  */
 .main-grid {
     display: grid;
@@ -30,6 +34,9 @@ body {
 
 /*
  * Header styles
+ * - Flexbox for horizontal layout
+ * - Gradient background and neon accent color
+ * - Contains logo (left), title (center), and profile icon (right)
  */
 .main-header {
     grid-area: header;
@@ -43,18 +50,14 @@ body {
     position: relative;
 }
 
-/* 
- * Logo image in header
- */
+/* Logo image in header */
 .logo {
     height: 7vh;
     width: auto;
     margin-right: 1vw;
 }
 
-/* 
- *Header title (centered) 
- */
+/* Header title (centered) */
 .header-title {
     flex: 1;
     text-align: center;
@@ -62,9 +65,7 @@ body {
     letter-spacing: 0.2vw;
 }
 
-/* 
- *Profile icon in header (right) 
- */
+/* Profile icon in header (right) */
 .header-profile {
     display: flex;
     align-items: center;
@@ -81,6 +82,8 @@ body {
 
 /*
  * Sidebar styles
+ * - Vertical layout for profile and menu
+ * - Gradient background and neon border
  */
 .sidebar {
     grid-area: sidebar;
@@ -111,6 +114,8 @@ body {
 
 /*
  * Sidebar menu styles
+ * - Remove default list styles
+ * - Full width clickable menu items
  */
 .sidebar-menu ul {
     list-style: none;
@@ -140,6 +145,7 @@ body {
 
 /*
  * Main content area styles
+ * - Padding, background, border radius, and shadow for card effect
  */
 .content-area {
     grid-area: main;
@@ -161,14 +167,16 @@ body {
 
 /*
  * Details table styles
+ * - Bordered, alternating row backgrounds, and neon accent
  */
 .details-table {
     width: 100%;
     border-collapse: collapse;
     background: rgba(26, 36, 71, 0.7);
-
     overflow: hidden;
     box-shadow: 0 0.3vh 1.5vh rgba(0,229,255,0.08);
+
+    table-layout:fixed; 
 }
 
 .details-table td {
@@ -177,16 +185,24 @@ body {
     font-size: 1.2vw;
     color: #e0e0ff;
     background: rgba(26, 36, 71, 0.5);
+    white-space: nowrap; /* prevents wrapping */
 }
-/*
- * Making every second table slot a different colour
- */
+.details-table td:first-child {
+    width: 20%;   /* ← adjust this number to move divider left/right */
+}
+.details-table td:last-child {
+    white-space: normal;   /* allow wrapping */
+    word-wrap: break-word; /* break long words if needed */
+    overflow-wrap: anywhere;
+}
+
 .details-table tr:nth-child(even) td {
     background: rgba(44, 62, 80, 0.5);
 }
 
 /*
  * Footer styles
+ * - Three columns, gradient background, neon border, and centered text
  */
 .main-footer {
     grid-area: footer;

@@ -5,21 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Provider</title>
-    <link rel="stylesheet" href="Provider_Personal_Information.css">
+    <link rel="stylesheet" href="styles/Provider_Personal_Information.css">
 </head>
 
 <body>
     <div class="main-grid">
         <header class="main-header">
-            <img src="website/Images/Tickify_Logo.png" alt="Tickify Logo" class="logo">
+            <img src="Images/Tickify_Logo.png" alt="Tickify Logo" class="logo">
             <span class="header-title"></span>
             <div class="header-profile">
-                <img src="website/Images/Profile_picture_space_holder.png" alt="Profile" class="profile-icon">
+                <img src="Images/Profile_picture_space_holder.png" alt="Profile" class="profile-icon">
             </div>
         </header>
         <div class="sidebar"> 
             <div class="sidebar-profile">
-                <img src="Profile_picture_space_holder.png" alt="Profile" class="profile-pic">
+                <img src="Images/Profile_picture_space_holder.png" alt="Profile" class="profile-pic">
             </div>
             <nav class="sidebar-menu">
                 <ul>
