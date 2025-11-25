@@ -1,0 +1,208 @@
+/*
+ * Import Roboto font from Google Fonts for consistent typography
+*/
+@import url('https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap');
+
+/*
+ * Base styles for the HTML and body elements
+ */
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Roboto', Arial, sans-serif;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #2d1b4e 100%);
+}
+
+/*
+ * Main grid layout for the app
+ */
+.main-grid {
+    display: grid;
+    grid-template-columns: 18vw 1fr; /* Sidebar width, rest for content */
+    grid-template-rows: 10vh 1fr 8vh; /* Header, main, footer heights */
+    grid-template-areas:
+        "sidebar header"
+        "sidebar main"
+        "footer footer";
+    height: 100vh;
+}
+
+/*
+ * Header styles
+ */
+.main-header {
+    grid-area: header;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #1a2947 0%, #2d5da1 50%, #4a90e2 100%);
+    color: #00e5ff;
+    padding: 0 3vw;
+    box-shadow: 0 0.5vh 2vh rgba(0, 229, 255, 0.15);
+    position: relative;
+}
+
+/* 
+ * Logo image in header
+ */
+.logo {
+    height: 7vh;
+    width: auto;
+    margin-right: 1vw;
+}
+
+/* 
+ *Header title (centered) 
+ */
+.header-title {
+    flex: 1;
+    text-align: center;
+    font-size: 3vw;
+    letter-spacing: 0.2vw;
+}
+
+/* 
+ *Profile icon in header (right) 
+ */
+.header-profile {
+    display: flex;
+    align-items: center;
+}
+
+.profile-icon {
+    width: 6vh;
+    height: 6vh;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 0.3vh solid #00e5ff;
+    background: #222;
+}
+
+/*
+ * Sidebar styles
+ */
+.sidebar {
+    grid-area: sidebar;
+    background: linear-gradient(135deg, #1e1e3f 0%, #2a1a4a 100%);
+    color: #e0e0ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3vh 0 0 0;
+    border-right: 0.3vh solid #00e5ff;
+}
+
+/* Sidebar profile image (top of sidebar) */
+.sidebar-profile {
+    margin-bottom: 4vh;
+}
+
+.profile-pic {
+    width: 12vh;
+    height: 12vh;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 0.4vh solid #00e5ff;
+    background: #222;
+    display: block;
+    margin: 0 auto;
+}
+
+/*
+ * Sidebar menu styles
+ */
+.sidebar-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.sidebar-menu li {
+    margin: 0;
+    width: 100%;
+}
+
+.sidebar-menu a {
+    display: block;
+    padding: 2.2vh 0 2.2vh 2vw;
+    color: #e0e0ff;
+    text-decoration: none;
+    font-size: 1.3vw;
+    border-bottom: 0.15vh solid #2d5da1;
+}
+
+.sidebar-menu a:hover {
+    background: #2d5da1;
+    color: #00e5ff;
+}
+
+/*
+ * Main content area styles
+ */
+.content-area {
+    grid-area: main;
+    padding: 5vh 5vw;
+    background: linear-gradient(135deg, #1e2847 0%, #2a3a5a 100%);
+    border-radius: 2vw;
+    margin: 4vh 0 4vh 0;
+    box-shadow: 0 0 2vw rgba(138, 43, 226, 0.15);
+    min-width: 0;
+}
+
+/* Section title in main content */
+.section-title {
+    font-size: 2.5vw;
+    margin-bottom: 4vh;
+    color: #00e5ff;
+    text-align: center;
+}
+
+/*
+ * Details table styles
+ */
+.details-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(26, 36, 71, 0.7);
+
+    overflow: hidden;
+    box-shadow: 0 0.3vh 1.5vh rgba(0,229,255,0.08);
+}
+
+.details-table td {
+    border: 0.3vh solid #ffffff;
+    padding: 2.2vh 2vw;
+    font-size: 1.2vw;
+    color: #e0e0ff;
+    background: rgba(26, 36, 71, 0.5);
+}
+/*
+ * Making every second table slot a different colour
+ */
+.details-table tr:nth-child(even) td {
+    background: rgba(44, 62, 80, 0.5);
+}
+
+/*
+ * Footer styles
+ */
+.main-footer {
+    grid-area: footer;
+    display: flex;
+    background: linear-gradient(90deg, #1a2947 0%, #2d5da1 100%);
+    color: #e0e0ff;
+    border-top: 0.3vh solid #00e5ff;
+    height: 8vh;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5vw;
+    font-size: 1.3vw;
+}
+
+.footer-col {
+    flex: 1;
+    text-align: center;
+    font-weight: 500;
+}
