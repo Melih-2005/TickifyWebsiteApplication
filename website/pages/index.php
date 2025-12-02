@@ -9,6 +9,7 @@
 
 <body>
     <!-- Header123 -->
+    <!-- Header -->
     <header>
         <div class="header-content">
             <div class="logo">Tickify</div>
@@ -98,6 +99,7 @@
             <div class="sidebar">
                 <h3>News</h3>
                 <p>Mo hat PR1 nicht bestanden</p>
+                <p>news news news news news</p>
             </div>
 
         </div>
