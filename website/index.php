@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,7 @@
 </head>
 
 <body>
-    <!-- Header123 -->
+    <!-- Header -->
     <header>
         <div class="header-content">
             <div class="logo">Tickify</div>
@@ -24,9 +25,9 @@
         </div>
     </header>
 
-    
+
     <div class="container">
-        
+
         <!-- Search Bar PHP müsst ihr machen kein bock -->
         <div class="search-box">
             <input type="text" placeholder="Search for Events...">
@@ -36,7 +37,7 @@
         <!-- Highlights -->
         <h2 class="title">Highlights</h2>
         <div class="event-grid">
-            
+
             <!-- Müssen aus der DB gezogen werden also die Bilder und infos für das event -->
 
             <!-- Event 1 -->
@@ -83,7 +84,7 @@
 
         <!-- Content Bereich -->
         <div class="content-area">
-            
+
             <!-- Linke Sidebar -->
             <div class="sidebar">
                 <h3>Categories</h3>
@@ -113,4 +114,5 @@
     </footer>
 
 </body>
+
 </html>
