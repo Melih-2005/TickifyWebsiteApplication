@@ -6,8 +6,8 @@ body {
 }
 
 .login {
-    min-height: 100vh;
-    width: 100%;
+    height: 100vh;
+    width: 100vw;
     background: #020024;
     background: linear-gradient(45deg, rgba(7, 5, 100, 1) 0%, rgba(9, 9, 171, 1) 45%, rgba(0, 212, 255, 1) 100%);
     position: relative;
@@ -33,16 +33,23 @@ body {
 }
 
 .login-card {
-    max-height: 90%;
-    max-width: 90%;
-    margin: 10%;
+    --sign-in-container-width: 70vw;
+    --sign-in-container-height: 60vh;
+
+    width: var(--sign-in-container-width);
+    height: var(--sign-in-container-height);
+
+    margin-top: calc((100vh - var(--sign-in-container-height)) / 2);
+    margin-bottom: calc((100vh - var(--sign-in-container-height)) / 2);
+    margin-left: calc((100vw - var(--sign-in-container-width)) / 2);
+    margin-right: calc((100vw - var(--sign-in-container-width)) / 2);
+
+
 
     /* From https://css.glass */
-    background: rgba(50, 50, 50, 0.5);
+    background: rgba(100, 100, 100, 0.5);
     border-radius: 16px;
     box-shadow: 0 0 100px rgba(0, 0, 0, 1);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(40px);
 
     display: flex;
     flex-direction: row;
@@ -56,21 +63,12 @@ body {
 /* left side's panel */
 
 .login-left-panel {
-    max-width: 35%;
-    width: 35%;
+    max-width: calc(0.35 * var(--sign-in-container-width));
+    width: calc(0.35 * var(--sign-in-container-width));
 
-}
-
-.login-left-panel {
-    padding: 5%;
-    justify-content: space-around;
-}
-
-.login-left-top-section {
-    max-width: 100%;
-    display: inline-flex;
-    justify-content: space-evenly;
-    align-items: space-evenly;
+    padding: 3%;
+    justify-content: center;
+    align-items: center;
     text-align: center;
 }
 
@@ -84,12 +82,13 @@ body {
     background-color: rgba(241, 241, 241, 0.131);
     border-radius: 20%;
     margin-right: 1%;
+
+    display: inline-block;
 }
 
 .login-left-logo-text {
-    text-align: left;
-    display: block;
-    line-height: 0%;
+    text-align: center;
+    display: inline-block;
 }
 
 .login-left-image {
@@ -102,11 +101,10 @@ body {
 /* right side's panel */
 
 .login-right-panel {
-    min-height: 100%;
-    width: 65%;
-    max-width: 65%;
-
-    padding: 10% 0% 10% 0%;
+    max-height: var(--sign-in-container-height);
+    height: var(--sign-in-container-height);
+    width: calc(0.65 * var(--sign-in-container-width));
+    max-width: calc(0.65 * var(--sign-in-container-width));
     background-color: rgba(255, 255, 255, 0.123);
     box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
     border-radius: 0 16px 16px 0;
@@ -116,38 +114,53 @@ body {
 .login-right-panel-top {
     text-align: center;
     padding-top: 5%;
-    padding-bottom: 2%;
-    font-size: 1.25rem;
+    padding-bottom: 5%;
+    font-size: 1.25em;
     font-weight: 600;
 }
 
 .login-right-panel-bottom {
-    align-content: center;
-    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2vh;
+    padding-top: 2.5%;
+    padding-bottom: 2.5%;
+    margin-top: 2.5%;
+    margin-bottom: 2.5%;
 }
 
 .login-input-container {
-    width: 80%;
-    max-width: 80%;
-    min-width: 300px;
     text-align: left;
-    margin: auto;
-    padding: 10px;
-    display: block;
-    padding-inline-start: 15%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5vh;
+    padding-inline-start: 9%;
+
 }
 
 .signin-input-field {
-    width: 66%;
-    padding: 10px;
     border-bottom: 1px solid rgb(0, 0, 0);
     border-top: none;
     border-left: none;
     border-right: none;
     outline: none;
-    font-size: 1rem;
+    font-size: 1em;
     background: transparent;
     color: #ffffff;
+}
+
+.signin-input-field::placeholder {
+    color: #9c9c9c;
+}
+
+.signin-input-field.email-field {
+    width: 50.4%;
+}
+
+.signin-input-field.password-field {
+    width: 44%;
 }
 
 label.login-input-container {
@@ -157,8 +170,10 @@ label.login-input-container {
 }
 
 .error {
-    font-size: 16px;
+    font-size: 0.9em;
     color: #ff0000;
+    background-color: rgb(255, 255, 255);
+    padding: 0.1vh 0.5vw 0.1vh 0.5vw;
     margin-top: 5px;
 }
 
@@ -168,6 +183,27 @@ label.login-input-container {
 
 .error::after {
     background: #000000;
+}
+
+.credential-error p {
+    font-size: 1em;
+    color: #ff0000;
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+
+}
+
+.toggle-password img {
+
+    background: #ffffff99;
+    border: 1px solid #000000;
+    cursor: pointer;
+    font-size: 18px;
+    height: 2vw;
+    width: 2vw;
 }
 
 .signin-submit-button {
@@ -180,6 +216,7 @@ label.login-input-container {
     font-size: 20px;
     transition: background-color 0.3s ease;
     margin-left: 35%;
+    margin-right: 35%;
 }
 
 .signin-submit-button:hover {
