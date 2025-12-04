@@ -194,7 +194,6 @@ label.login-input-container {
     width: fit-content;
     margin-left: auto;
     margin-right: auto;
-
 }
 
 .toggle-password {
@@ -210,16 +209,18 @@ label.login-input-container {
 }
 
 .signin-submit-button {
+    display: inline-block;
     background-color: #8c52ff;
     color: #ffffff;
-    border: none;
-    padding: 1.2% 2%;
     border: 1px solid #000000;
-    border-radius: 5px;
-    font-size: 20px;
+    border-radius: 1vh 1vh 1vh 1vh;
+    font-weight: bold;
+    cursor: pointer;
     transition: background-color 0.3s ease;
-    margin-left: 35%;
-    margin-right: 35%;
+    align-self: center;
+    width: fit-content;
+    padding: 1vh 1vw 1vh 1vw;
+
 }
 
 .signin-submit-button:hover {
@@ -228,7 +229,12 @@ label.login-input-container {
 
 .login-sign-up-link {
     text-align: center;
-    margin-top: 20px;
+    margin-top: 1vh;
+    background-color: rgba(0, 0, 0, 0.282);
+    width: fit-content;
+    align-self: center;
+    padding: 1vh 1vw 1vh 1vw;
+    border-radius: 1vh 1vh 1vh 1vh;
 }
 
 .login-sign-up-link p {
