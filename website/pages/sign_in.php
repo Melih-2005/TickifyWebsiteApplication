@@ -18,32 +18,44 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $emailErr = "E-mail is required";
     }
     if (empty($_POST["password"])) {
-        $passwordErr = "password is required";
+        $passwordErr = "Password is required";
     }
-    if (isset($_POST["email"]) && isset($_POST["password"])) {
-        if (!empty($_POST["email"]) && !empty($_POST["password"])) {
-            $email = test_input($_POST["email"]);
-            $password = test_input($_POST["password"]);
-            include_once '../includes/config.php';
-            $db_conn = connect_db();
-            $stmt = $db_conn->prepare("SELECT email, password FROM user_account WHERE email = :email AND password = :password");
-            $stmt->execute(['email' => $email, 'password' => $password]);
-            $user = $stmt->fetch();
-            if ($user) {
-                // Successful login
-                header("Location: /index.php");
-                exit();
-            } else {
-                // Invalid credentials
-                $credentialErr = "Invalid email or password";
-            }
-            /* Further processing like authentication can be done here */
+    if (!empty($_POST["email"]) && !empty($_POST["password"])) {
+        $email = test_input($_POST["email"]);
+        $password = test_input($_POST["password"]);
+
+        include_once '../includes/config.php';
+        $db_conn = connect_db();
+
+        $stmt = $db_conn->prepare("SELECT user_id, email, user_password FROM user_account WHERE email = :email");
+        $stmt->execute(['email' => $email]);
+        $user = $stmt->fetch();
+
+        if ($user && password_verify($password, $user['user_password'])) {
+            // Successful login
             $_SESSION['email'] = $email;
             $_SESSION['password'] = $password;
+
+            // If password is anyhow old Bcrypt hashed, it gets converted to Argon2id on successful login.
+            // Upgrade the hash if it's outdated:
+            if (password_needs_rehash($user['user_password'], PASSWORD_ARGON2ID)) {
+                $new_hash = password_hash($submitted_password, PASSWORD_ARGON2ID);
+                $update_stmt = $db_conn->prepare("UPDATE user_account SET user_password = :new_hash WHERE user_id = :user_id");
+                $update_stmt->execute([
+                    'new_hash' => $new_hash,
+                    'user_id' => $user['user_id']
+                ]);
+            }
+
+
+            header("Location: /index.php");
+            exit();
+        } else {
+            // Invalid credentials
+            $credentialErr = "Invalid email or password";
         }
     }
 }
-
 
 function test_input($login_credentials)
 {
@@ -124,7 +136,7 @@ function test_input($login_credentials)
                         <input type="submit" value="Login" class="signin-submit-button">
                     </form>
                     <div class="login-sign-up-link">
-                        <a href="registerPage.php">
+                        <a href="sign_up.php">
                             <p>
                                 Sign Up instead?
                             </p>
