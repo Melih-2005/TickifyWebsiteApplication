@@ -175,8 +175,7 @@ body {
     background: rgba(26, 36, 71, 0.7);
     overflow: hidden;
     box-shadow: 0 0.3vh 1.5vh rgba(0,229,255,0.08);
-
-    table-layout:fixed; 
+    table-layout: fixed; 
 }
 
 .details-table td {
