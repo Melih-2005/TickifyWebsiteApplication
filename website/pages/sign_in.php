@@ -1,15 +1,6 @@
 <?php
 session_start();
-/*if (isset($_SESSION['email'])) {
-    header("Location: /index.php");
-    exit();
-}*/
-?>
 
-
-
-
-<?php
 $emailErr = $passwordErr = "";
 $credentialErr = "";
 
@@ -33,8 +24,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         if ($user && password_verify($password, $user['user_password'])) {
             // Successful login
+            $_SESSION['user_id'] = $user['user_id'];
             $_SESSION['email'] = $email;
             $_SESSION['password'] = $password;
+            $_SESSION['firstname'] = $user['first_name'];
+            $_SESSION['lastname'] = $user['last_name'];
 
             // If password is anyhow old Bcrypt hashed, it gets converted to Argon2id on successful login.
             // Upgrade the hash if it's outdated:
