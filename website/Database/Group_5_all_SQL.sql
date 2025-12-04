@@ -391,15 +391,15 @@ CREATE OR REPLACE FUNCTION hash_password()
 RETURNS TRIGGER AS $$
 BEGIN
   -- Check if already hashed (Argon2id starts with $argon2id$, bcrypt with $2)
-  IF NEW.password_hash !~ '^\$(argon2id?|2[aby])\$' THEN
+  IF NEW.user_password !~ '^\$(argon2id?|2[aby])\$' THEN
     -- Not hashed yet, use bcrypt as fallback
-    NEW.password_hash := crypt(NEW.password_hash, gen_salt('bf', 10));
+    NEW.user_password := crypt(NEW.user_password, gen_salt('bf', 10));
   END IF;
   RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER trg_hash_password
-  BEFORE INSERT OR UPDATE OF password_hash ON user_account
+  BEFORE INSERT OR UPDATE OF user_password ON user_account
   FOR EACH ROW
   EXECUTE FUNCTION hash_password();
