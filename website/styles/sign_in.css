@@ -65,18 +65,24 @@ body {
 .login-left-panel {
     max-width: calc(0.35 * var(--sign-in-container-width));
     width: calc(0.35 * var(--sign-in-container-width));
-
-    padding: 3%;
+    max-height: var(--sign-in-container-height);
+    height: var(--sign-in-container-height);
+    padding-left: 3%;
+    padding-right: 3%;
     justify-content: center;
     align-items: center;
     text-align: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
-.login-left-logo-image {
+.login-left-logo-image img {
     max-height: 40%;
     max-width: 40%;
 
-    width: 40%;
+    max-width: 40%;
     width: 40%;
 
     background-color: rgba(241, 241, 241, 0.131);
@@ -124,20 +130,15 @@ body {
     flex-direction: column;
     justify-content: space-between;
     gap: 2vh;
-    padding-top: 2.5%;
-    padding-bottom: 2.5%;
-    margin-top: 2.5%;
-    margin-bottom: 2.5%;
+    padding-top: 1.5%;
+    padding-bottom: 1.5%;
 }
 
 .login-input-container {
     text-align: left;
-
     display: flex;
     flex-direction: column;
-    gap: 5vh;
     padding-inline-start: 9%;
-
 }
 
 .signin-input-field {
@@ -196,14 +197,16 @@ label.login-input-container {
 
 }
 
+.toggle-password {
+    padding: 0;
+}
+
 .toggle-password img {
 
-    background: #ffffff99;
-    border: 1px solid #000000;
+    background: rgb(249, 249, 249);
     cursor: pointer;
-    font-size: 18px;
-    height: 2vw;
-    width: 2vw;
+    height: 1.5vw;
+    width: 1.5vw;
 }
 
 .signin-submit-button {

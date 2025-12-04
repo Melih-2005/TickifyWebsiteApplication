@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
             passwordField.setAttribute('type', type);
 
             // Toggle the icon
-            this.innerHTML = type === 'password' ? '<img src="/Images/show.png" alt="Show password">' : '<img src="/Images/hide.png" alt="Hide password">';
+            this.innerHTML = type === 'password' ? '<img src="/Images/show.svg" alt="Show password" draggable="false">' : '<img src="/Images/hide.svg" alt="Hide password" draggable="false">';
         });
     }
 });
