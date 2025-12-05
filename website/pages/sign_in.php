@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         include_once '../includes/config.php';
         $db_conn = connect_db();
 
-        $stmt = $db_conn->prepare("SELECT user_id, email, user_password FROM user_account WHERE email = :email");
+        $stmt = $db_conn->prepare("SELECT user_id, email, user_password, sex, first_name, last_name FROM user_account WHERE email = :email");
         $stmt->execute(['email' => $email]);
         $user = $stmt->fetch();
 
@@ -27,19 +27,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['user_id'] = $user['user_id'];
             $_SESSION['email'] = $email;
             $_SESSION['password'] = $password;
-            $_SESSION['firstname'] = $user['first_name'];
-            $_SESSION['lastname'] = $user['last_name'];
-
-            // If password is anyhow old Bcrypt hashed, it gets converted to Argon2id on successful login.
-            // Upgrade the hash if it's outdated:
-            if (password_needs_rehash($user['user_password'], PASSWORD_ARGON2ID)) {
-                $new_hash = password_hash($submitted_password, PASSWORD_ARGON2ID);
-                $update_stmt = $db_conn->prepare("UPDATE user_account SET user_password = :new_hash WHERE user_id = :user_id");
-                $update_stmt->execute([
-                    'new_hash' => $new_hash,
-                    'user_id' => $user['user_id']
-                ]);
-            }
+            $_SESSION['sex'] = $user['sex'];
+            $_SESSION['first_name'] = $user['first_name'];
+            $_SESSION['last_name'] = $user['last_name'];
 
 
             header("Location: /index.php");
