@@ -1,23 +1,93 @@
 <?php
-
-$username = getenv("POSTGRES_USER");
-$password = getenv("POSTGRES_PASSWORD");
-$db_name = getenv("POSTGRES_DB");
-$port = 5432;
-$dsn = "pgsql:host=db;port=$port;dbname=$db_name";
-
-$GLOBALS['db'] = new PDO($dsn, $username, $password);
-$GLOBALS['db']->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-$GLOBALS['db']->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+session_start();
 
 if (isset($_POST['search'])) {
     $searchEventName = $_POST['search_term'];
+    if (isset($_POST['eventDateFilterFrom'])) {
+        $searchEventDateFrom = $_POST['eventDateFilterFrom'];
+    }
+    if (isset($_POST['eventDateFilterTo'])) {
+        $searchEventDateTo = $_POST['eventDateFilterTo'];
+    }
+    if (isset($_POST['eventCityFilter'])) {
+        $searchEventCity = $_POST['eventCityFilter'];
+    }
+    if (isset($_POST['eventCountryFilter'])) {
+        $searchEventCountry = $_POST['eventCountryFilter'];
+    }
+    if (isset($_POST['eventPriceFilter'])) {
+        $searchEventPrice = $_POST['eventPriceFilter'];
+    }
 
-    $stmt = $GLOBALS['db']->prepare("SELECT event_name, base_price, event_description, title_image FROM event WHERE event_name ILIKE :searchEventName");
-    $stmtcounter = $GLOBALS['db']->prepare("SELECT COUNT(event_name) FROM event WHERE event_name ILIKE :searchEventName");
+    // order by
+    $orderBy = $_POST['orderBy'] ?? 'e.event_date ASC';
 
-    $stmt->execute(['searchEventName' => "%$searchEventName%"]);
-    $stmtcounter->execute(['searchEventName' => "%$searchEventName%"]);
+    // whitelist allowed order by values
+    $allowedOrderBy = [
+        'e.event_date ASC',
+        'e.event_date DESC',
+        'minimum_ticket_price ASC',
+        'minimum_ticket_price DESC',
+    ];
+
+    if (!in_array($orderBy, $allowedOrderBy, true)) {
+        $orderBy = 'e.event_date ASC';
+    }
+
+    include_once '../includes/config.php';
+    $db_connection = connect_db();
+
+    $stmt = $db_connection->prepare(
+        "
+            SELECT
+            e.event_id,
+            e.event_name,
+            e.event_date,
+            e.event_location_name,
+            e.event_country,
+            e.event_city,
+            e.event_description,
+            e.total_tickets,
+            e.event_image,
+            MIN(tt.price) AS minimum_ticket_price
+            FROM event e
+            LEFT JOIN ticket t
+            ON t.event_id = e.event_id
+            AND t.status = 'not sold'
+            LEFT JOIN ticket_type tt
+            ON tt.ticket_type_id = t.ticket_type_id
+            WHERE e.event_status = 'active'
+            AND e.event_name ILIKE :searchEventName
+            
+            AND e.event_date BETWEEN :eventDateFilterFrom AND :eventDateFilterTo
+            AND e.event_city ILIKE :eventCityFilter
+            AND e.event_country ILIKE :eventCountryFilter
+            AND tt.price <= :eventPriceFilter
+            GROUP BY
+            e.event_id,
+            e.event_name
+            
+            ORDER BY $orderBy
+        "
+    );
+
+
+    $stmtcounter = $db_connection->prepare("
+        SELECT COUNT(*) 
+        FROM event 
+        WHERE event_name ILIKE :searchEventName
+        ");
+
+    $stmtQ = $stmt->execute([
+        'searchEventName'     => "%$searchEventName%",
+        'eventDateFilterFrom' => $searchEventDateFrom ?: '1000-01-01',
+        'eventDateFilterTo'   => $searchEventDateTo ?: '3000-12-31',
+        'eventCityFilter'     => $searchEventCity ? "%$searchEventCity%" : '%',
+        'eventCountryFilter'  => $searchEventCountry ? "%$searchEventCountry%" : '%',
+        'eventPriceFilter'    => $searchEventPrice ?: 1000,
+    ]);
+    $stmtcounterQ = $stmtcounter->execute(['searchEventName' => "%$searchEventName%"]);
+
 }
 ?>
 
@@ -26,50 +96,134 @@ if (isset($_POST['search'])) {
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+    <title>Tickify - Search Events</title>
     <link rel="stylesheet" href="/styles/search-test.css">
-    <script src="javascript/search-test.js" defer></script>
+    <script src="/javascript/search-test.js" defer></script>
+    <script src="/javascript/price-range-slider.js" defer></script>
+    <link rel="icon" type="image/x-icon" href="/images/Tickify_Logo.png">
 </head>
 
 <body>
-    <h1>Search Test Page</h1>
-    <form method="POST" action="">
-        <input type="text" name="search_term" placeholder="Enter event name">
-        <button type="submit" name="search">Search</button>
-    </form>
-    <section>
-        <h2>Filters</h2>
-        <button type="button" class="collapsible" onClick="toggleFilter()"> <!-- id="filter">-->
-            Filter
-        </button>
-        <div id="filter" class="content active">
-            filtercontent
-        </div>
-    </section>
-    <article>
-        <?php
-        if (isset($stmt)) {
-            echo "<h2>Search Results:</h2>";
-            echo "<p>Number of results: " . $stmtcounter->fetchColumn() . "</p>";
-            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                echo "<div>
-                        <div class='card-event-logo'>
-                            <img src='media/" . htmlspecialchars($row['title_image'], ENT_QUOTES, 'UTF-8') . "' alt='Event Logo'>
+    <?php
+    include __DIR__ . '/../includes/header.php';
+    ?>
+
+    <main>
+        <section class="search-page-title-section"> <!-- Page title -->
+            <h1>Search Page</h1>
+        </section>
+        <section class="search-page-search-section"> <!-- Filters section -->
+            <form method="POST" action="">
+                <div class="search-page-search-bar">
+                    <div class="search-page-search-bar-input">
+                        <input type="text" name="search_term" placeholder="Enter event name" value="<?php echo htmlspecialchars($searchEventName ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                    </div>
+                    <div class="search-page-search-bar-logo">
+                        <button type="submit" name="search">Search</button>
+                    </div>
+                </div>
+                <div>
+                    <button type="button" class="collapsible" onclick="toggleFilter()">Filters &#9660;</button>
+                    <div class="filters active" id="filter">
+                        <div class="container">
+                            <label for="eventDateFilterFrom">Event Date From:</label>
+                            <input type="date" name="eventDateFilterFrom" value="<?php echo htmlspecialchars($searchEventDateFrom ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                            <label for="eventDateFilterTo">Event Date To:</label>
+                            <input type="date" name="eventDateFilterTo" value="<?php echo htmlspecialchars($searchEventDateTo ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                         </div>
-                        <div class='event_card-content'>
-                        
-                            <p class ='upper_row'>
-                                " . htmlspecialchars($row['event_name'], ENT_QUOTES, 'UTF-8') . "
-                                " . htmlspecialchars($row['base_price'], ENT_QUOTES, 'UTF-8') . "
-                            </p>
-                            <p class='lower_row'>
-                                " . htmlspecialchars($row['event_description'], ENT_QUOTES, 'UTF-8') . "
-                            </p>
+                        <!-- Price filter -->
+                        <div class="container">
+                            <label for="eventPriceFilter">Maximum Price:</label>
+                            <input type="number" name="eventPriceFilter" value="<?php echo htmlspecialchars($searchEventPrice ?? '', ENT_QUOTES, 'UTF-8'); ?>">
                         </div>
-                    </div>";
-            }
-        }
-        ?>
-    </article>
+                        <div class="container">
+                            <!-- End of price filter -->
+                            <label for="eventCityFilter">Event City:</label>
+                            <input type="text" name="eventCityFilter" value="<?php echo htmlspecialchars($searchEventCity ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                            <label for="eventCountryFilter">Event Country:</label>
+                            <input type="text" name="eventCountryFilter" value="<?php echo htmlspecialchars($searchEventCountry ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="orderBy">Order by:</label>
+                        <select name="orderBy" id="orderBy">
+                            <option value="e.event_date ASC">Date Ascending</option>
+                            <option value="e.event_date DESC">Date Descending</option>
+                            <option value="minimum_ticket_price ASC">Price Ascending</option>
+                            <option value="minimum_ticket_price DESC">Price Descending</option>
+                        </select>
+                    </div>
+
+            </form>
+        </section>
+        <section class="search-page-search-results-section">
+
+            <article class="search-page-results-container"> <!-- Search results section -->
+                <?php
+                echo "<h2>Search Results:</h2>";
+                echo "<p>Number of results: ";
+                if (isset($stmtQ) && isset($stmtcounterQ)) {
+                    echo $stmtcounter->fetchColumn() . "</p>";
+                    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                        echo "<div class='search-page-card-event'>";
+
+                        // Left logo / initial
+                        echo    "<div class='search-page-card-event-logo'>";
+                        $initial = mb_substr($row['event_name'], 0, 1, 'UTF-8');
+                        echo        htmlspecialchars($initial, ENT_QUOTES, 'UTF-8');
+                        echo    "</div>";
+
+                        // Right content
+                        echo    "<div class='search-page-event-card-content'>";
+
+                        // Top row: title + price
+                        echo        "<div class='search-page-event-title-row'>";
+                        echo            "<p class='search-page-event-title'>";
+                        echo                htmlspecialchars($row['event_name'], ENT_QUOTES, 'UTF-8');
+                        echo            "</p>";
+
+                        if ($row['minimum_ticket_price'] !== null) {
+                            echo "<span class='search-page-event-price' data-price='" . htmlspecialchars($row['minimum_ticket_price'], ENT_QUOTES, 'UTF-8') . "'>";
+                            echo "From €" . htmlspecialchars($row['minimum_ticket_price'], ENT_QUOTES, 'UTF-8');
+                            echo "</span>";
+                        } else {
+                            echo "<span class='search-page-event-price missing'>";
+                            echo "No tickets available";
+                            echo "</span>";
+                        }
+                        echo        "</div>";
+
+                        // Description
+                        echo        "<p class='search-page-event-description'>";
+                        echo            htmlspecialchars($row['event_description'], ENT_QUOTES, 'UTF-8');
+                        echo        "</p>";
+
+                        // Meta line: city, country; total_tickets; date
+                        echo        "<p class='search-page-event-meta'>";
+                        echo            htmlspecialchars($row['event_city'], ENT_QUOTES, 'UTF-8') . ", " .
+                            htmlspecialchars($row['event_country'], ENT_QUOTES, 'UTF-8') . " · " .
+                            htmlspecialchars($row['total_tickets'], ENT_QUOTES, 'UTF-8') . " tickets · ";
+
+                        if (!empty($row['event_date'])) {
+                            echo htmlspecialchars($row['event_date'], ENT_QUOTES, 'UTF-8');
+                        }
+                        echo        "</p>";
+
+                        echo    "</div>"; // .search-page-event-card-content
+                        echo "</div>";     // .search-page-card-event
+                    }
+                }
+                ?>
+            </article>
+        </section>
+    </main>
+
+    <?php
+    include __DIR__ . '/../includes/footer.php';
+    ?>
+
 </body>
 
 </html>
