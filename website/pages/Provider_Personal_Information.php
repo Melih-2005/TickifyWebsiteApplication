@@ -36,9 +36,11 @@ try {
         WHERE permission_id = :permission
         LIMIT 1
     ");
-    
+
+    // Use the following statement to check the user ID (if it works)
+    // $stmt->execute(['user_id' => 23]);
     $stmt->execute(['permission' => 'provider']);
-    
+
     if ($row = $stmt->fetch()) {
         $provider_id = htmlspecialchars($row['user_id'], ENT_QUOTES, 'UTF-8');
         $full_name = htmlspecialchars($row['first_name'] . ' ' . $row['last_name'], ENT_QUOTES, 'UTF-8');
@@ -74,20 +76,22 @@ Uses CSS Grid layout for responsive design.
 <body>
     <!-- Main grid container - uses CSS Grid for layout -->
     <div class="main-grid">
-        
+
         <!-- ============= HEADER SECTION ============= -->
         <header class="main-header">
             <!-- Company logo -->
-            <img src="../Images/Tickify_Logo.png" alt="Tickify Logo" class="logo">
+            <a href="../index.php">
+                <img src="../Images/Tickify_Logo.png" alt="Tickify Logo" class="logo">
+            </a>
             <span class="header-title"></span>
             <!-- Profile icon in top right -->
             <div class="header-profile">
                 <img src="../Images/Profile_picture_space_holder.png" alt="Profile" class="profile-icon">
             </div>
         </header>
-        
+
         <!-- ============= SIDEBAR NAVIGATION ============= -->
-        <div class="sidebar"> 
+        <div class="sidebar">
             <!-- Provider profile picture in sidebar -->
             <div class="sidebar-profile">
                 <img src="../Images/Profile_picture_space_holder.png" alt="Profile" class="profile-pic">
@@ -105,18 +109,18 @@ Uses CSS Grid layout for responsive design.
                 </ul>
             </nav>
         </div>
-        
+
         <!-- ============= MAIN CONTENT AREA ============= -->
         <main class="content-area">
             <h2 class="section-title">Personal Details</h2>
-            
+
             <!-- Display error message if database connection failed -->
             <?php if ($error): ?>
                 <p style="color: #ff6b6b; text-align: center; margin-bottom: 2vh;">
                     <?php echo htmlspecialchars($error); ?>
                 </p>
             <?php endif; ?>
-            
+
             <!-- Provider information table -->
             <!-- Data is dynamically inserted using PHP echo statements -->
             <table class="details-table">
@@ -146,7 +150,7 @@ Uses CSS Grid layout for responsive design.
                 </tr>
             </table>
         </main>
-        
+
         <!-- ============= FOOTER SECTION ============= -->
         <footer class="main-footer">
             <div class="footer-col">Social Media</div>
