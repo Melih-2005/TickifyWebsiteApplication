@@ -1,21 +1,28 @@
-header {
-    background: white;
-    padding: 20px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+.header-div {
+    padding: 1vw;
+    box-shadow: 0 1vh 2vh 1vh rgb(11 71 144);
+    max-width: 94vw;
+    height: fit-content;
+    margin: 3vw;
+    background: rgba(102, 145, 255, 0.27);
+    border-radius: 2vh 2vh;
+    border: 0.1vw solid rgb(255 255 255 / 31%);
 }
 
 .header-content {
-    max-width: 100%;
-    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
+header a {
+    color: aliceblue;
+}
+
 .logo {
-    font-size: 32px;
+    font-size: 4vw;
+    color: aliceblue;
     font-weight: bold;
-    color: #667eea;
     font-style: italic;
 }
 
@@ -31,10 +38,10 @@ nav {
 }
 
 .icon-btn {
-    width: 40px;
-    height: 40px;
+    width: 4vh;
+    height: 4vh;
     border-radius: 50%;
-    background: #f0f0f0;
+    background-color: aliceblue;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -43,11 +50,4 @@ nav {
 
 .icon-btn:hover {
     background: #667eea;
-}
-
-/* Container */
-.container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 40px 20px;
 }
