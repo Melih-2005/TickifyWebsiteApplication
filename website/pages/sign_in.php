@@ -20,13 +20,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $stmt = $db_conn->prepare("SELECT user_id, email, user_password, sex, first_name, last_name FROM user_account WHERE email = :email");
         $stmt->execute(['email' => $email]);
-        $user = $stmt->fetch();
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($user === false) {
+            // Query failed or user not found
+            $credentialErr = "Invalid email or password";
+        }
 
         if ($user && password_verify($password, $user['user_password'])) {
+            //to prevent session fixation attacks
+            //explanation: https://owasp.org/www-community/attacks/Session_fixation
+            //explanation: attacker sets a session id for the user, user logs in, attacker uses the same session id to access the account
+            session_regenerate_id(true);
+
             // Successful login
             $_SESSION['user_id'] = $user['user_id'];
             $_SESSION['email'] = $email;
-            $_SESSION['password'] = $password;
+
             $_SESSION['sex'] = $user['sex'];
             $_SESSION['first_name'] = $user['first_name'];
             $_SESSION['last_name'] = $user['last_name'];
@@ -43,13 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 function test_input($login_credentials)
 {
-    /*
-     * $data = trim($login_credentials);
-     * $data = stripslashes($login_credentials);
-     * $data = htmlspecialchars($login_credentials);
-     * return $login_credentials;
-    */
-    return htmlspecialchars($login_credentials);
+    return trim($login_credentials);
 }
 ?>
 
@@ -97,9 +100,9 @@ function test_input($login_credentials)
                             E-mail:
                         </label>
                         <div class="signin-input-field-container">
-                            <input class="signin-input-field email-field" type="text" name="email" placeholder="example@email.com">
+                            <input class="signin-input-field email-field" type="email" name="email" placeholder="example@email.com">
                             <span class="error">
-                                * <?php echo $emailErr; ?>
+                                * <?php echo htmlspecialchars($emailErr); ?>
                             </span>
                         </div>
                         <label for="password" class="login-input-label">
@@ -111,13 +114,14 @@ function test_input($login_credentials)
                                 <img src="/Images/show.svg" alt="Show password" draggable="false">
                             </button>
                             <span class="error">
-                                * <?php echo $passwordErr; ?>
+                                * <?php echo htmlspecialchars($passwordErr); ?>
                             </span>
                         </div>
                         <span class="credential-error">
                             <?php echo "<p>$credentialErr</p>"; ?>
+                            <?php echo '<p>' . htmlspecialchars($credentialErr) . '</p>'; ?>
+                            <input type="submit" value="Login" class="signin-submit-button">
                         </span>
-                        <input type="submit" value="Login" class="signin-submit-button">
                     </form>
                     <div class="login-sign-up-link">
                         <a href="sign_up.php">
