@@ -38,8 +38,8 @@ nav {
 }
 
 .icon-btn {
-    width: 4vh;
-    height: 4vh;
+    width: 4vw;
+    height: 4vw;
     border-radius: 50%;
     background-color: aliceblue;
     display: flex;
@@ -50,4 +50,9 @@ nav {
 
 .icon-btn:hover {
     background: #667eea;
+}
+
+.icon-btn a {
+    text-decoration: none;
+    font-size: 3.15vw;
 }
