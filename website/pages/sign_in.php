@@ -69,6 +69,7 @@ function test_input($login_credentials)
 </head>
 
 <body class="login">
+    <?php include __DIR__ . '/../includes/header.php'; ?>
     <main class="login-card">
         <div class="login-left-panel">
             <div class="login-left-top-section">
@@ -122,6 +123,7 @@ function test_input($login_credentials)
                             <?php echo '<p>' . htmlspecialchars($credentialErr) . '</p>'; ?>
                             <input type="submit" value="Login" class="signin-submit-button">
                         </span>
+                        <input type="submit" value="Login" class="signin-submit-button">
                     </form>
                     <div class="login-sign-up-link">
                         <a href="sign_up.php">

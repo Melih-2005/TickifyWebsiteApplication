@@ -1,13 +1,19 @@
 body {
+    width: 100dvw;
+    height: 100dvh;
     margin: 0;
     padding: 0;
     font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     color: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .login {
-    height: 100vh;
-    width: 100vw;
+    height: 100dvh;
+    width: 100dvw;
     background: #020024;
     background: linear-gradient(45deg, rgba(7, 5, 100, 1) 0%, rgba(9, 9, 171, 1) 45%, rgba(0, 212, 255, 1) 100%);
     position: relative;
@@ -18,14 +24,13 @@ body {
 .login::before {
     content: '';
     position: absolute;
-    top: var(--y);
-    left: var(--x);
     transform: translate(-50%, -50%);
     background: radial-gradient(#00c1cb5f, transparent, transparent);
     width: 60vh;
     height: 60vh;
-    transition: 0.5s, top 0s, left 0s;
+    transition: 0.5s, var(--y) 0s, var(--x) 0s;
     pointer-events: none;
+    /* Add this - prevents blocking clicks */
 }
 
 .login:hover::before {
@@ -39,8 +44,6 @@ body {
     width: var(--sign-in-container-width);
     height: var(--sign-in-container-height);
 
-    margin-top: calc((100vh - var(--sign-in-container-height)) / 2);
-    margin-bottom: calc((100vh - var(--sign-in-container-height)) / 2);
     margin-left: calc((100vw - var(--sign-in-container-width)) / 2);
     margin-right: calc((100vw - var(--sign-in-container-width)) / 2);
 
@@ -69,7 +72,7 @@ body {
     height: var(--sign-in-container-height);
     padding-left: 3%;
     padding-right: 3%;
-    justify-content: center;
+    justify-content: space-evenly;
     align-items: center;
     text-align: center;
     overflow-y: auto;
@@ -100,6 +103,7 @@ body {
 .login-left-image {
     font-size: 0;
     margin: 5% 0% 5% 0%;
+    /* top,right,bottom,left */
 }
 
 
