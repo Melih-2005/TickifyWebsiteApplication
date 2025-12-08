@@ -1,3 +1,119 @@
+<?php
+
+function test_input($data)
+{
+    return trim($data);
+}
+
+function is_adult($dateStr)
+{
+    $dob = DateTime::createFromFormat('Y-m-d', $dateStr);
+    if (!$dob) return false;
+    $min = new DateTime('-18 years');
+    return $dob <= $min;
+}
+
+// Initialize defaults to avoid undefined/null in htmlspecialchars
+$firstName   = '';
+$lastName    = '';
+$sex         = '';
+$dateOfBirth = '';
+$emailRaw    = '';
+$email       = '';
+$phone       = '';
+$companyName = '';
+$password    = '';
+$confirmPass = '';
+$errors      = [];
+$success     = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Gather & normalize
+    $firstName   = test_input($_POST['firstname'] ?? '');
+    $lastName    = test_input($_POST['familyname'] ?? '');
+    $sex         = strtolower(test_input($_POST['sex'] ?? ''));
+    $dateOfBirth = test_input($_POST['dateOfBirth'] ?? '');
+    $emailRaw    = test_input($_POST['email'] ?? '');
+    $email       = strtolower($emailRaw);
+    $phone       = test_input($_POST['phone-number'] ?? '');
+    $companyName = test_input($_POST['company-name'] ?? '');
+    $password    = $_POST['password'] ?? '';
+    $confirmPass = $_POST['confirm-password'] ?? '';
+
+    // Validate required
+    if ($firstName === '') $errors['firstname'] = 'First name is required';
+    if ($lastName === '')  $errors['familyname'] = 'Last name is required';
+    if ($sex === '')       $errors['sex'] = 'Sex is required';
+    if ($dateOfBirth === '') $errors['dateOfBirth'] = 'Date of birth is required';
+    if ($email === '')     $errors['email'] = 'E-mail is required';
+    if ($password === '')  $errors['password'] = 'Password is required';
+    if ($confirmPass === '') $errors['confirm-password'] = 'Please confirm your password';
+
+    // Field-specific checks
+    if ($sex && !in_array($sex, ['male', 'female', 'other'], true)) {
+        $errors['sex'] = 'Invalid value';
+    }
+    if ($dateOfBirth && !is_adult($dateOfBirth)) {
+        $errors['dateOfBirth'] = 'You must be at least 18';
+    }
+    if ($email && !preg_match('/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/', $emailRaw)) {
+        $errors['email'] = 'Invalid email format';
+    }
+    if ($email && $email !== $emailRaw) {
+        // Enforce lowercase per DB constraint
+        // not an error; we normalize silently
+    }
+    if ($phone !== '' && !preg_match('/^\+[0-9]{10,14}$/', $phone)) {
+        $errors['phone-number'] = 'Use + and 10-14 digits (e.g., +491234567890)';
+    }
+    if ($password && $confirmPass && $password !== $confirmPass) {
+        $errors['confirm-password'] = 'Passwords do not match';
+    }
+    if (!empty($companyName)) {
+        $permissionId = 2; // Default to regular user
+        $accountStatus = 'active'; // Default status
+    } else {
+        $permissionId = 3; // Company user
+        $accountStatus = 'pending'; // Needs admin approval
+    }
+
+    if (!$errors) {
+        // Hash password (DB has fallback bcrypt trigger, but prefer Argon2id here)
+        $hashed = password_hash($password, PASSWORD_ARGON2ID);
+
+        include_once '../includes/config.php';
+        $db = connect_db();
+        $stmt = $db->prepare("
+            INSERT INTO user_account
+              (email, first_name, last_name, sex, date_of_birth, phone_number, company_name, default_payment_method, permission_id, account_status, user_password)
+            VALUES
+              (:email, :first_name, :last_name, :sex, :dob, :phone, :company, :payment_method, :permission_id, :account_status, :pwd)
+        ");
+        try {
+            $stmt->execute([
+                'email'           => $email,
+                'first_name'      => $firstName,
+                'last_name'       => $lastName,
+                'sex'             => $sex,
+                'dob'             => $dateOfBirth,
+                'phone'           => $phone !== '' ? $phone : null,
+                'company'         => $companyName !== '' ? $companyName : null,
+                'payment_method'  => null,
+                'permission_id'   => $permissionId,
+                'account_status'  => $accountStatus,
+                'pwd'             => $hashed,
+            ]);
+            $success = 'Account created successfully.';
+        } catch (PDOException $e) {
+            if (str_contains($e->getMessage(), 'user_account_email_key')) {
+                $errors['email'] = 'Email already registered';
+            } else {
+                $errors['general'] = 'Registration failed. Please try again.';
+            }
+        }
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
