@@ -22,19 +22,29 @@ VALUES
 -- ===========================================================
 CREATE TABLE user_account (
   user_id SERIAL PRIMARY KEY,
+  
+  --EMIAL AND PASSWORD
   email VARCHAR(128) NOT NULL UNIQUE,
+  user_password VARCHAR(255) NOT NULL,
+
+  --PERSONAL INFORMATION
   first_name VARCHAR(128) NOT NULL,
   last_name VARCHAR(128) NOT NULL,
   sex VARCHAR(6) NOT NULL,
   date_of_birth DATE NOT NULL,
   phone_number VARCHAR(20),
   company_name VARCHAR(128),
-  default_payment_method VARCHAR(128),
+
+  --ADDRESS INFORMATION
+  billing_address_street_name VARCHAR(128),
+  billing_address_street_number VARCHAR(4),
+  billing_address_postal_code VARCHAR(10)
+  billing_address_country VARCHAR(31)
+
+  --ADMINISTRATIVE INFORMATION
   permission_id VARCHAR(16) NOT NULL,
   account_status VARCHAR(20) DEFAULT 'active',
-  --password 
-  -- still needs encryption
-  user_password VARCHAR(255) NOT NULL,
+
   CONSTRAINT fk_user_permission FOREIGN KEY (permission_id) REFERENCES user_type(permission_code),
   CONSTRAINT chk_user_email_format CHECK (
     email ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
