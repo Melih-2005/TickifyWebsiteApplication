@@ -24,7 +24,7 @@ body {
 .main-grid {
     display: grid;
     grid-template-columns: 18vw 1fr; /* Sidebar width, rest for content */
-    grid-template-rows: 10vh 1fr 8vh; /* Header, main, footer heights */
+    grid-template-rows: 0 1fr 8vh; /* Header, main, footer heights */
     grid-template-areas:
         "sidebar header"
         "sidebar main"
@@ -32,53 +32,6 @@ body {
     height: 100vh;
 }
 
-/*
- * Header styles
- * - Flexbox for horizontal layout
- * - Gradient background and neon accent color
- * - Contains logo (left), title (center), and profile icon (right)
- */
-.main-header {
-    grid-area: header;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: linear-gradient(135deg, #1a2947 0%, #2d5da1 50%, #4a90e2 100%);
-    color: #00e5ff;
-    padding: 0 3vw;
-    box-shadow: 0 0.5vh 2vh rgba(0, 229, 255, 0.15);
-    position: relative;
-}
-
-/* Logo image in header */
-.logo {
-    height: 7vh;
-    width: auto;
-    margin-right: 1vw;
-}
-
-/* Header title (centered) */
-.header-title {
-    flex: 1;
-    text-align: center;
-    font-size: 3vw;
-    letter-spacing: 0.2vw;
-}
-
-/* Profile icon in header (right) */
-.header-profile {
-    display: flex;
-    align-items: center;
-}
-
-.profile-icon {
-    width: 6vh;
-    height: 6vh;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 0.3vh solid #00e5ff;
-    background: #222;
-}
 
 /*
  * Sidebar styles

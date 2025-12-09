@@ -1,0 +1,28 @@
+<!-- Header -->
+<header>
+    <div class="header-div">
+        <link rel="stylesheet" href="/styles/header.css">
+        <div class="header-content">
+            <div class="logo">Tickify</div>
+            <nav>
+                <a href="/">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact Us</a>
+            </nav>
+            <div class="header-icons">
+                <?php
+
+                if (isset($_SESSION['email'])) {
+                    echo '<div class="icon-btn">';
+                    echo '<a href="/includes/logout.php">🚪</a>';
+                    echo '</div>';
+                } else {
+                    echo '<div class="icon-btn">';
+                    echo '<a href="/pages/sign_in.php">👤</a>';
+                    echo '</div>';
+                }
+                ?>
+            </div>
+        </div>
+    </div>
+</header>
