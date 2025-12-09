@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<div class="sidebar">
+    <!-- Provider profile picture in sidebar -->
+    <div class="sidebar-profile">
+        <img src="../Images/Profile_picture_space_holder.png" alt="Profile" class="profile-pic">
+    </div>
+    <!-- Navigation menu -->
+    <nav class="sidebar-menu">
+        <ul>
+            <li><a href="Provider_Personal_Information.php">Personal Details</a></li>
+            <li><a href="#">Create Event</a></li>
+            <li><a href="#">Previous Events</a></li>
+            <li><a href="#">Upcoming Events</a></li>
+            <li><a href="#">Sales</a></li>
+            <li><a href="#">Bank Details</a></li>
+            <li><a href="#">Log Out</a></li>
+        </ul>
+    </nav>
+</div>
