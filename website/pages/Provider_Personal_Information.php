@@ -74,41 +74,12 @@ Uses CSS Grid layout for responsive design.
 </head>
 
 <body>
+    <?php include_once '../includes/header_provider.php'; ?>
     <!-- Main grid container - uses CSS Grid for layout -->
     <div class="main-grid">
 
-        <!-- ============= HEADER SECTION ============= -->
-        <header class="main-header">
-            <!-- Company logo -->
-            <a href="../index.php">
-                <img src="../Images/Tickify_Logo.png" alt="Tickify Logo" class="logo">
-            </a>
-            <span class="header-title"></span>
-            <!-- Profile icon in top right -->
-            <div class="header-profile">
-                <img src="../Images/Profile_picture_space_holder.png" alt="Profile" class="profile-icon">
-            </div>
-        </header>
-
         <!-- ============= SIDEBAR NAVIGATION ============= -->
-        <div class="sidebar">
-            <!-- Provider profile picture in sidebar -->
-            <div class="sidebar-profile">
-                <img src="../Images/Profile_picture_space_holder.png" alt="Profile" class="profile-pic">
-            </div>
-            <!-- Navigation menu -->
-            <nav class="sidebar-menu">
-                <ul>
-                    <li><a href="Provider_Personal_Information.php">Personal Details</a></li>
-                    <li><a href="#">Create Event</a></li>
-                    <li><a href="#">Previous Events</a></li>
-                    <li><a href="#">Upcoming Events</a></li>
-                    <li><a href="#">Sales</a></li>
-                    <li><a href="#">Bank Details</a></li>
-                    <li><a href="#">Log Out</a></li>
-                </ul>
-            </nav>
-        </div>
+        <?php include_once '../includes/provider_sidebar.php'; ?>
 
         <!-- ============= MAIN CONTENT AREA ============= -->
         <main class="content-area">
@@ -152,11 +123,7 @@ Uses CSS Grid layout for responsive design.
         </main>
 
         <!-- ============= FOOTER SECTION ============= -->
-        <footer class="main-footer">
-            <div class="footer-col">Social Media</div>
-            <div class="footer-col">Phone number / Contact</div>
-            <div class="footer-col">TOS</div>
-        </footer>
+        <?php include_once '../includes/provider_footer.php'; ?>
     </div>
 </body>
 
