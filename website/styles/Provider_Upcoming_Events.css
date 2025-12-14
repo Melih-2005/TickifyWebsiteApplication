@@ -193,3 +193,75 @@ body {
     font-weight: 500;
 }
 
+/*
+ * Expanded details styles
+ */
+.expanded-details {
+    background: rgba(30, 40, 71, 0.8);
+    padding: 2vh 3vw;
+    border-radius: 1vw;
+    margin: 1vh 0;
+}
+
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(26, 36, 71, 0.5);
+}
+
+.detail-table td {
+    border: 0.2vh solid #2d5da1;
+    padding: 1.5vh 2vw;
+    font-size: 1vw;
+    color: #e0e0ff;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+.detail-table td:first-child {
+    width: 30%;
+    background: rgba(45, 93, 161, 0.3);
+    font-weight: 600;
+}
+
+.detail-table td:first-child strong {
+    color: #00e5ff;
+}
+
+.detail-table tr:nth-child(even) td {
+    background: rgba(44, 62, 80, 0.4);
+}
+
+.detail-table tr:nth-child(even) td:first-child {
+    background: rgba(45, 93, 161, 0.4);
+}
+
+/* Details/Summary styling */
+details {
+    cursor: pointer;
+    width: 100%;
+}
+
+summary {
+    text-align: center;
+    color: #00e5ff;
+    font-size: 1.2vw;
+    list-style: none;
+    padding: 0.5vh 0;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+details[open] summary {
+    transform: rotate(180deg);
+}
+
+details[open] {
+    display: table-row;
+}
+
+details[open] .expanded-details {
+    display: block;
+}
