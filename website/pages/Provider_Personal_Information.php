@@ -1,10 +1,13 @@
 <?php
-// Database connection
-$username = getenv("POSTGRES_USER");
-$password = getenv("POSTGRES_PASSWORD");
-$db_name = getenv("POSTGRES_DB");
-$port = 5432;
-$dsn = "pgsql:host=db;port=$port;dbname=$db_name";
+session_start();
+
+include_once '../includes/config.php';
+
+// Check if user is logged in and is a provider
+if (!isset($_SESSION['user_id']) || $_SESSION['permission_id'] !== 'provider') {
+    header("Location: /pages/sign_in.php");
+    exit();
+}
 
 // Initialize variables
 $provider_id = 'N/A';
@@ -17,13 +20,9 @@ $error = '';
 
 // Connect to database and fetch provider data
 try {
-    $pdo = new PDO($dsn, $username, $password, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,  // Throw exceptions on errors instead of silent failures
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,  // Return rows as associative arrays
-        PDO::ATTR_EMULATE_PREPARES => false  // Use real prepared statements (more secure, prevents SQL injection)
-    ]);
+    $pdo = connect_db();
 
-    // Use prepared statement for security (protects against SQL injection)
+    // Use prepared statement to fetch the logged-in provider's data
     $stmt = $pdo->prepare("
         SELECT 
             user_id,
@@ -33,13 +32,14 @@ try {
             phone_number,
             company_name
         FROM user_account 
-        WHERE permission_id = :permission
+        WHERE user_id = :user_id AND permission_id = :permission
         LIMIT 1
     ");
 
-    // Use the following statement to check the user ID (if it works)
-    // $stmt->execute(['user_id' => 23]);
-    $stmt->execute(['permission' => 'provider']);
+    $stmt->execute([
+        'user_id' => $_SESSION['user_id'],
+        'permission' => 'provider'
+    ]);
 
     if ($row = $stmt->fetch()) {
         $provider_id = htmlspecialchars($row['user_id'], ENT_QUOTES, 'UTF-8');
@@ -48,6 +48,9 @@ try {
         $phone = htmlspecialchars($row['phone_number'] ?? 'Not provided', ENT_QUOTES, 'UTF-8');
         $company = htmlspecialchars($row['company_name'] ?? 'Not provided', ENT_QUOTES, 'UTF-8');
         $address = 'Not provided';
+        $country = 'Not procided';
+    } else {
+        $error = 'Provider account not found';
     }
 } catch (PDOException $e) {
     // Don't expose database errors to users in production
@@ -74,7 +77,7 @@ Uses CSS Grid layout for responsive design.
 </head>
 
 <body>
-    <?php include_once '../includes/header_provider.php'; ?>
+    <?php include_once '../includes/Provider_header.php'; ?>
     <!-- Main grid container - uses CSS Grid for layout -->
     <div class="main-grid">
 
