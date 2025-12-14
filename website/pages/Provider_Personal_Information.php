@@ -42,13 +42,12 @@ try {
     ]);
 
     if ($row = $stmt->fetch()) {
-        $provider_id = htmlspecialchars($row['user_id'], ENT_QUOTES, 'UTF-8');
-        $full_name = htmlspecialchars($row['first_name'] . ' ' . $row['last_name'], ENT_QUOTES, 'UTF-8');
-        $email = htmlspecialchars($row['email'], ENT_QUOTES, 'UTF-8');
-        $phone = htmlspecialchars($row['phone_number'] ?? 'Not provided', ENT_QUOTES, 'UTF-8');
-        $company = htmlspecialchars($row['company_name'] ?? 'Not provided', ENT_QUOTES, 'UTF-8');
+        $provider_id = $row['user_id'];
+        $full_name = $row['first_name'] . ' ' . $row['last_name'];
+        $email = $row['email'];
+        $phone = $row['phone_number'] ?? 'Not provided';
+        $company = $row['company_name'] ?? 'Not provided';
         $address = 'Not provided';
-        $country = 'Not procided';
     } else {
         $error = 'Provider account not found';
     }
@@ -72,7 +71,7 @@ Uses CSS Grid layout for responsive design.
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Provider</title>
-    <!-- Link to external CSS file (located in parent directory) -->
+    <link rel="stylesheet" href="../styles/header.css">
     <link rel="stylesheet" href="../styles/Provider_Personal_Information.css">
 </head>
 
@@ -82,7 +81,7 @@ Uses CSS Grid layout for responsive design.
     <div class="main-grid">
 
         <!-- ============= SIDEBAR NAVIGATION ============= -->
-        <?php include_once '../includes/provider_sidebar.php'; ?>
+        <?php include_once '../includes/Provider_sidebar.php'; ?>
 
         <!-- ============= MAIN CONTENT AREA ============= -->
         <main class="content-area">
@@ -100,33 +99,33 @@ Uses CSS Grid layout for responsive design.
             <table class="details-table">
                 <tr>
                     <td>Provider ID</td>
-                    <td><?php echo $provider_id; ?></td>
+                    <td><?php echo htmlspecialchars($provider_id); ?></td>
                 </tr>
                 <tr>
                     <td>First name, Last name</td>
-                    <td><?php echo $full_name; ?></td>
+                    <td><?php echo htmlspecialchars($full_name); ?></td>
                 </tr>
                 <tr>
                     <td>Address</td>
-                    <td><?php echo $address; ?></td>
+                    <td><?php echo htmlspecialchars($address); ?></td>
                 </tr>
                 <tr>
                     <td>Company</td>
-                    <td><?php echo $company; ?></td>
+                    <td><?php echo htmlspecialchars($company); ?></td>
                 </tr>
                 <tr>
                     <td>Phone number</td>
-                    <td><?php echo $phone; ?></td>
+                    <td><?php echo htmlspecialchars($phone); ?></td>
                 </tr>
                 <tr>
                     <td>Email</td>
-                    <td><?php echo $email; ?></td>
+                    <td><?php echo htmlspecialchars($email); ?></td>
                 </tr>
             </table>
         </main>
 
         <!-- ============= FOOTER SECTION ============= -->
-        <?php include_once '../includes/provider_footer.php'; ?>
+        <?php include_once '../includes/Provider_Footer.php'; ?>
     </div>
 </body>
 

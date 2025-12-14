@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <div class="sidebar">
     <!-- Provider profile picture in sidebar -->
     <div class="sidebar-profile">

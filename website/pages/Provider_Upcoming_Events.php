@@ -11,27 +11,11 @@ if (!isset($_SESSION['user_id']) || $_SESSION['permission_id'] !== 'provider') {
 
 // Initialize variables
 $upcoming_events = [];
-$all_events = [];
 $error = '';
 
 // Connect to database and fetch upcoming events
 try {
     $pdo = connect_db();
-    
-    // DEBUG: First check all events for this provider
-    $debug_stmt = $pdo->prepare("
-        SELECT 
-            event_id,
-            event_name,
-            event_date,
-            event_start_time,
-            host_id
-        FROM event
-        WHERE host_id = :user_id
-        ORDER BY event_date ASC
-    ");
-    $debug_stmt->execute(['user_id' => $_SESSION['user_id']]);
-    $all_events = $debug_stmt->fetchAll();
     
     // Fetch all upcoming events created by the logged-in provider
     // Events are considered "upcoming" if the event date is in the future
@@ -83,7 +67,7 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Provider - Upcoming Events</title>
-    <!-- Link to external CSS file (located in parent directory) -->
+    <link rel="stylesheet" href="../styles/header.css">
     <link rel="stylesheet" href="../styles/Provider_Upcoming_Events.css">
 </head>
 

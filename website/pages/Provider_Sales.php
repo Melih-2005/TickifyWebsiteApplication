@@ -82,7 +82,7 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Provider - Sales</title>
-    <!-- Link to external CSS file (located in parent directory) -->
+    <link rel="stylesheet" href="../styles/header.css">
     <link rel="stylesheet" href="../styles/Provider_Sales.css">
 </head>
 
