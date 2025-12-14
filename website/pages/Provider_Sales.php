@@ -140,6 +140,17 @@ try {
                             <tr>
                                 <td style="color: <?php echo $is_upcoming ? '#00e5ff' : '#c0826e'; ?>; font-weight: 600;"><?php echo htmlspecialchars($item['event']['event_name']); ?></td>
                                 <td><?php echo htmlspecialchars($total); ?></td>
+                                <td>
+                                    <div class="sales-status">
+                                        <div class="pie-chart" style="--sold-percent: <?php echo $sold_percent; ?>%; --available-percent: <?php echo $available_percent; ?>%; --revoked-invalidated-percent: <?php echo $revoked_invalidated_percent; ?>%;">
+                                        </div>
+                                        <div class="sales-text">
+                                            <span class="sold"><?php echo htmlspecialchars($sold); ?> Sold</span>
+                                            <span class="available"><?php echo htmlspecialchars($available); ?> Available</span>
+                                            <span class="revoked-invalidated"><?php echo htmlspecialchars($revoked_invalidated); ?> Revoked/Invalid</span>
+                                        </div>
+                                    </div>
+                                </td>
                                 <td style="text-align: center; font-weight: 600; color: #2ecc71;">
                                     €<?php echo number_format($revenue, 2); ?>
                                 </td>
