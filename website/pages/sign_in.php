@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         include_once '../includes/config.php';
         $db_conn = connect_db();
 
-        $stmt = $db_conn->prepare("SELECT user_id, email, user_password, sex, first_name, last_name FROM user_account WHERE email = :email");
+        $stmt = $db_conn->prepare("SELECT user_id, email, user_password, sex, first_name, last_name, permission_id, account_status FROM user_account WHERE email = :email");
         $stmt->execute(['email' => $email]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
         if ($user === false) {
@@ -35,13 +35,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             // Successful login
             $_SESSION['user_id'] = $user['user_id'];
             $_SESSION['email'] = $email;
-
             $_SESSION['sex'] = $user['sex'];
             $_SESSION['first_name'] = $user['first_name'];
             $_SESSION['last_name'] = $user['last_name'];
+            $_SESSION['permission_id'] = $user['permission_id'];
+            $_SESSION['account_status'] = $user['account_status'];
 
-
-            header("Location: /index.php");
+            // Redirect based on user type
+            if (($user['account_status'] === 'approved') && ($user['permission_id'] === 'provider')) {
+                header("Location: /pages/Provider_Personal_Information.php");
+            } else if (($user['account_status'] === 'approved') && ($user['permission_id'] === 'customer')) {
+                header("Location: /index.php");
+            } else if ($user['account_status'] === 'suspended') {
+                header("Location: /pages/Profile_suspended.php");
+            } else if ($user['account_status'] === 'deleted') {
+                header("Location: /pages/Profile_deleted.php");
+            }
             exit();
         } else {
             // Invalid credentials
