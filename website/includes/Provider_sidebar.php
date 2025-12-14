@@ -9,9 +9,9 @@
         <ul>
             <li><a href="Provider_Personal_Information.php">Personal Details</a></li>
             <li><a href="#">Create Event</a></li>
-            <li><a href="#">Previous Events</a></li>
             <li><a href="#">Upcoming Events</a></li>
             <li><a href="#">Sales</a></li>
+            <li><a href="Provider_Previous_Events.php">Previous Events</a></li>
             <li><a href="Provider_Bank_Details.php">Bank Details</a></li>
             <li><a href="#">Log Out</a></li>
         </ul>
