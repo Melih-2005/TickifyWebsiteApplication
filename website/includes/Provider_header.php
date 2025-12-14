@@ -1,7 +1,6 @@
 <!-- Header -->
 <header>
     <div class="header-div">
-        <link rel="stylesheet" href="/styles/header.css">
         <div class="header-content">
             <div class="logo">Tickify</div>
             <nav>

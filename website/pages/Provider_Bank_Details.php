@@ -32,8 +32,8 @@ try {
     $stmt->execute(['user_id' => $_SESSION['user_id']]);
 
     if ($row = $stmt->fetch()) {
-        $payment_method = htmlspecialchars($row['payment_method'], ENT_QUOTES, 'UTF-8');
-        $bank_account = htmlspecialchars($row['bank_account'], ENT_QUOTES, 'UTF-8');
+        $payment_method = $row['payment_method'];
+        $bank_account = $row['bank_account'];
     } else {
         $error = 'No payment information found for this provider';
     }
@@ -56,8 +56,8 @@ Uses CSS Grid layout for responsive design.
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Provider</title>
-    <!-- Link to external CSS file (located in parent directory) -->
+    <title>Provider - Bank Details</title>
+    <link rel="stylesheet" href="../styles/header.css">
     <link rel="stylesheet" href="../styles/Provider_Personal_Information.css">
 </head>
 
@@ -67,7 +67,7 @@ Uses CSS Grid layout for responsive design.
     <div class="main-grid">
 
         <!-- ============= SIDEBAR NAVIGATION ============= -->
-        <?php include_once '../includes/provider_sidebar.php'; ?>
+        <?php include_once '../includes/Provider_sidebar.php'; ?>
 
         <!-- ============= MAIN CONTENT AREA ============= -->
         <main class="content-area">
@@ -84,17 +84,17 @@ Uses CSS Grid layout for responsive design.
             <table class="details-table">
                 <tr>
                     <td>Payment Method</td>
-                    <td><?php echo $payment_method; ?></td>
+                    <td><?php echo htmlspecialchars($payment_method); ?></td>
                 </tr>
                 <tr>
                     <td>Bank Account number</td>
-                    <td><?php echo $bank_account; ?></td>
+                    <td><?php echo htmlspecialchars($bank_account); ?></td>
                 </tr>
             </table>
         </main>
 
         <!-- ============= FOOTER SECTION ============= -->
-        <?php include_once '../includes/provider_footer.php'; ?>
+        <?php include_once '../includes/Provider_Footer.php'; ?>
     </div>
 </body>
 
