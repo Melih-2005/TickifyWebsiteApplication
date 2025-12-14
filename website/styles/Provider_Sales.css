@@ -256,3 +256,49 @@ body {
     transition: transform 0.3s ease;
 }
 
+/*
+ * Sales status with pie chart
+ * - Displays a circular pie chart showing sold vs available tickets
+ * - Uses CSS conic-gradient for the pie chart effect
+ */
+.sales-status {
+    display: flex;
+    align-items: center;
+    gap: 1.5vw;
+}
+
+.pie-chart {
+    width: 4vw;
+    height: 4vw;
+    border-radius: 50%;
+    background: conic-gradient(
+        #2ecc71 0% var(--sold-percent),
+        #e74c3c var(--sold-percent) calc(var(--sold-percent) + var(--available-percent)),
+        #f39c12 calc(var(--sold-percent) + var(--available-percent)) 100%
+    );
+    flex-shrink: 0;
+    box-shadow: 0 0 0.3vw rgba(46, 204, 113, 0.5);
+}
+
+.sales-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.95vw;
+    gap: 0.3vh;
+}
+
+.sales-text .sold {
+    color: #2ecc71;
+    font-weight: 600;
+}
+
+.sales-text .available {
+    color: #e74c3c;
+    font-weight: 600;
+}
+
+.sales-text .revoked-invalidated {
+    color: #f39c12;
+    font-weight: 600;
+}
+
