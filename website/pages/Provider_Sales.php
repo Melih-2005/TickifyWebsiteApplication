@@ -83,6 +83,7 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Provider - Sales</title>
     <link rel="stylesheet" href="../styles/header.css">
+    <link rel="stylesheet" href="../styles/Provider_common.css">
     <link rel="stylesheet" href="../styles/Provider_Sales.css">
 </head>
 

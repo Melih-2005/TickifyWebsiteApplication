@@ -72,6 +72,7 @@ Uses CSS Grid layout for responsive design.
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Provider</title>
     <link rel="stylesheet" href="../styles/header.css">
+    <link rel="stylesheet" href="../styles/Provider_common.css">
     <link rel="stylesheet" href="../styles/Provider_Personal_Information.css">
 </head>
 
