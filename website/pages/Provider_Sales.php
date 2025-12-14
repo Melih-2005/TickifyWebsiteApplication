@@ -121,6 +121,76 @@ try {
                             <th>Details</th>
                         </tr>
                     </thead>
+                    <tbody>
+                        <?php foreach ($sales_data as $item): 
+                            $total = $item['event']['total_tickets'];
+                            $sold = $item['event']['tickets_sold'];
+                            $available = $item['event']['tickets_available'];
+                            $revoked = $item['event']['tickets_revoked'];
+                            $invalidated = $item['event']['tickets_invalidated'];
+                            $revoked_invalidated = $revoked + $invalidated;
+                            $revenue = $item['event']['total_revenue'];
+                            $sold_percent = $total > 0 ? ($sold / $total) * 100 : 0;
+                            $available_percent = $total > 0 ? ($available / $total) * 100 : 0;
+                            $revoked_invalidated_percent = $total > 0 ? ($revoked_invalidated / $total) * 100 : 0;
+                            $event_date = strtotime($item['event']['event_date']);
+                            $is_upcoming = $event_date > strtotime('now');
+                            $row_class = $is_upcoming ? 'event-upcoming' : 'event-previous';
+                        ?>
+                            <tr>
+                                <td style="color: <?php echo $is_upcoming ? '#00e5ff' : '#c0826e'; ?>; font-weight: 600;"><?php echo htmlspecialchars($item['event']['event_name']); ?></td>
+                                <td><?php echo htmlspecialchars($total); ?></td>
+                                <td style="text-align: center; font-weight: 600; color: #2ecc71;">
+                                    €<?php echo number_format($revenue, 2); ?>
+                                </td>
+                                <td style="text-align: center; cursor: pointer;" class="toggle-details">
+                                    <span class="arrow">▼</span>
+                                </td>
+                            </tr>
+                            <tr class="details-row" style="display: none;">
+                                <td colspan="4">
+                                    <div class="expanded-details">
+                                        <h3>Ticket Types for <?php echo htmlspecialchars($item['event']['event_name']); ?></h3>
+                                        <?php if (empty($item['ticket_types'])): ?>
+                                            <p style="text-align: center; color: #999;">No ticket types found for this event.</p>
+                                        <?php else: ?>
+                                            <table class="detail-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Ticket Type</th>
+                                                        <th>Price</th>
+                                                        <th>Total Available</th>
+                                                        <th>Sold</th>
+                                                        <th>Remaining</th>
+                                                        <th>Revoked</th>
+                                                        <th>Invalidated</th>
+                                                        <th>Revenue</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <?php foreach ($item['ticket_types'] as $type): ?>
+                                                        <tr>
+                                                            <td><?php echo htmlspecialchars($type['ticket_type_name']); ?></td>
+                                                            <td>€<?php echo number_format($type['price'], 2); ?></td>
+                                                            <td><?php echo htmlspecialchars($type['amount_of_tickets']); ?></td>
+                                                            <td><?php echo htmlspecialchars($type['sold']); ?></td>
+                                                            <td><?php echo htmlspecialchars($type['available']); ?></td>
+                                                            <td><?php echo htmlspecialchars($type['revoked']); ?></td>
+                                                            <td><?php echo htmlspecialchars($type['invalidated']); ?></td>
+                                                            <td style="font-weight: 600; color: #2ecc71;">€<?php echo number_format($type['revenue'], 2); ?></td>
+                                                        </tr>
+                                                    <?php endforeach; ?>
+                                                </tbody>
+                                            </table>
+                                        <?php endif; ?>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+
+                <script src="../javascript/event-toggle.js"></script>
             <?php endif; ?>
         </main>
 
