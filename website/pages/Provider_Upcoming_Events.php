@@ -126,6 +126,92 @@ try {
                             <th style="width: 50px;">Details</th>
                         </tr>
                     </thead>
+                    <tbody>
+                        <?php foreach ($upcoming_events as $event): ?>
+                            <tr>
+                                <td><?php echo htmlspecialchars($event['event_name']); ?></td>
+                                <td><?php echo date('d.m.Y', strtotime($event['event_date'])); ?></td>
+                                <td><?php echo htmlspecialchars($event['event_start_time']); ?></td>
+                                <td>
+                                    <?php 
+                                    echo htmlspecialchars($event['event_location_name']) . ', ' . 
+                                         htmlspecialchars($event['event_city']) . ', ' . 
+                                         htmlspecialchars($event['event_country']); 
+                                    ?>
+                                </td>
+                                <td><?php echo htmlspecialchars($event['category_name']); ?></td>
+                                <td><?php echo htmlspecialchars($event['tickets_sold']); ?></td>
+                                <td><?php echo htmlspecialchars($event['total_tickets']); ?></td>
+                                <td><?php echo htmlspecialchars($event['event_status']); ?></td>
+                                <td style="text-align: center; cursor: pointer;" class="toggle-details">
+                                    <span class="arrow">▼</span>
+                                </td>
+                            </tr>
+                            <tr class="details-row" style="display: none;">
+                                <td colspan="9">
+                                    <div class="expanded-details">
+                                        <table class="detail-table">
+                                            <tr>
+                                                <td><strong>Event Name:</strong></td>
+                                                <td><?php echo htmlspecialchars($event['event_name']); ?></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Date:</strong></td>
+                                                <td><?php echo date('d.m.Y', strtotime($event['event_date'])); ?></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Time:</strong></td>
+                                                <td><?php echo htmlspecialchars($event['event_start_time']); ?></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Location:</strong></td>
+                                                <td><?php echo htmlspecialchars($event['event_location_name']); ?></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>City:</strong></td>
+                                                <td><?php echo htmlspecialchars($event['event_city']); ?></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Country:</strong></td>
+                                                <td><?php echo htmlspecialchars($event['event_country']); ?></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Category:</strong></td>
+                                                <td><?php echo htmlspecialchars($event['category_name']); ?></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Tickets Sold:</strong></td>
+                                                <td><?php echo htmlspecialchars($event['tickets_sold']); ?></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Tickets Available:</strong></td>
+                                                <td><?php echo htmlspecialchars($event['tickets_available']); ?></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Revoked Tickets:</strong></td>
+                                                <td><?php echo htmlspecialchars($event['tickets_revoked']); ?></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Invalidated Tickets:</strong></td>
+                                                <td><?php echo htmlspecialchars($event['tickets_invalidated']); ?></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Total Tickets:</strong></td>
+                                                <td><?php echo htmlspecialchars($event['total_tickets']); ?></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Status:</strong></td>
+                                                <td><?php echo htmlspecialchars($event['event_status']); ?></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+
+                <script src="../javascript/event-toggle.js"></script>
             <?php endif; ?>
         </main>
 
