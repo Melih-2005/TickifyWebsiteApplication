@@ -30,12 +30,13 @@ body {
 .main-grid {
     display: grid;
     grid-template-columns: 18vw 1fr; /* Sidebar width, rest for content */
-    grid-template-rows: 0 1fr 8vh; /* Header, main, footer heights */
+    grid-template-rows: 0 1fr auto; /* Header, main (flexible), footer (auto height) */
     grid-template-areas:
         "sidebar header"
         "sidebar main"
         "footer footer";
-    height: 100vh;
+    height: 100vh; /* Fixed viewport height */
+    overflow: hidden; /* Contain scrolling inside main */
 }
 
 /*
@@ -114,6 +115,8 @@ body {
     margin: 0vh 0 0vh 0;
     box-shadow: 0 0 2vw rgba(138, 43, 226, 0.15);
     min-width: 0;
+    min-height: 0; /* Allow the grid to shrink and enable scrolling */
+    overflow-y: auto; /* Enable scrolling if content is too tall */
 }
 
 /* Section title in main content */
@@ -134,7 +137,7 @@ body {
     background: linear-gradient(90deg, #1a2947 0%, #2d5da1 100%);
     color: #e0e0ff;
     border-top: 0.3vh solid #00e5ff;
-    height: 8vh;
+    min-height: 8vh; /* Minimum height instead of fixed */
     align-items: center;
     justify-content: space-between;
     padding: 0 5vw;
