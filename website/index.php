@@ -10,6 +10,7 @@ session_start();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tickify - Your Events, Your Tickets</title>
     <link rel="stylesheet" href="styles/home.css">
+    <link rel="icon" type="image/x-icon" href="/Images/tickify logo squared.png">
 </head>
 
 <body>

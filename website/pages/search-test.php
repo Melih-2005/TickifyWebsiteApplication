@@ -97,12 +97,12 @@ if (isset($_POST['search'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/Images/tickify logo squared.png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
-    <title>Tickify - Search Events</title>
     <link rel="stylesheet" href="/styles/search-test.css">
+    <title>Tickify - Search Events</title>
     <script src="/javascript/search-test.js" defer></script>
     <script src="/javascript/price-range-slider.js" defer></script>
-    <link rel="icon" type="image/x-icon" href="/images/Tickify_Logo.png">
 </head>
 
 <body>
