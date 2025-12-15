@@ -26,7 +26,7 @@ session_start();
         </div>
 
         <!-- Mission -->
-        <div class="mission">
+        <div class="hero">
             <h1>Our Mission</h1>
             <p>At Tickify, our mission is to make live experiences accessible, seamless, and unforgettable. We empower fans to discover events they love and provide organizers with smart, reliable tools to bring their events to life. By combining technology, transparency, and passion for live entertainment, we aim to redefine how tickets are bought, sold, and experienced.</p>
         </div>
