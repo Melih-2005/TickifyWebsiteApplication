@@ -89,6 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             VALUES
               (:email, :first_name, :last_name, :sex, :dob, :phone, :company, :payment_method, :permission_id, :account_status, :pwd)
         ");
+
         try {
             $stmt->execute([
                 'email'           => $email,
@@ -121,6 +122,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/Images/tickify logo squared.png">
     <title>Tickify - Sign Up</title>
     <link rel="stylesheet" href="/styles/sign_up.css">
     <script src="/javascript/sign_up.js" defer></script>
