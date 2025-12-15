@@ -47,10 +47,9 @@ body {
 }
 
 .mission h2 {
-    font-size: 3.5vh;
+    font-size: 4vh;
     color: #333;
-    margin-bottom: 3vh;
-    text-align: center;
+    margin-bottom: 2vh;
 }
 
 .mission p {
@@ -89,9 +88,6 @@ body {
     border-radius: 2vh;
     transition: transform 0.3s ease;
 }
-
-
-
 
 .team-member h3 {
     font-size: 2.5vh;
