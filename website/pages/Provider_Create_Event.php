@@ -27,6 +27,57 @@
                     <?php echo htmlspecialchars($error); ?>
                 </p>
             <?php endif; ?>
+
+            <table class="details-table">
+                <tr>
+                    <td>Event Name</td>
+                    <td> </td>
+                </tr>
+                <tr>
+                    <td>Date</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Start Time</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Category</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Location name</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Street</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>City</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Postal Code</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Country</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Event Description</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Type of tickets</td>
+                    <td><!-- number to be chosen, this then will release x amount of new tables depending on amount chosen (max 4)--></td>
+                </tr>
+                <tr>
+                    <td>Number of Tickets</td>
+                    <td></td>
+                </tr>
+            </table>
         </main>
         <?php include_once '../includes/Provider_Footer.php'; ?>
     </div>
