@@ -72,6 +72,8 @@ function test_input($login_credentials)
 <head>
     <meta charset="UTF-8">
     <title>sign in</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/Images/tickify logo squared.png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="/styles/sign_in.css">
     <script src="/javascript/sign_in.js" defer></script>
@@ -145,6 +147,7 @@ function test_input($login_credentials)
             </section>
         </div>
     </main>
+    <?php include __DIR__ . '/../includes/footer.php'; ?>
 </body>
 
 </html>
