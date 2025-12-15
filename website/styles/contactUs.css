@@ -12,19 +12,21 @@ body {
 
 .container {
     max-width: 90vw;
-    padding: 5vh 2vw;
+    padding: 2vh 5vw;
+    margin: 5vw;
 }
 
 .container2 {
     background: white;
-    padding: 7vh 4vw;
+    padding: 4vh 4vw;
     border-radius: 4vh;
     margin-bottom: 1vh;
+    margin: 1vw;
 }
 
 .container3 {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    padding: 7vh 4vw;
+    padding: 4vh 4vw;
     border-radius: 4vh;
     margin-bottom: 5vh;
 }
@@ -43,9 +45,9 @@ body {
 .container3 textarea,
 .container3 input[type="number"] {
     width: 100%;
-    padding: 0.8rem 1rem;
+    padding: 2vh 4vw;
     border: none;
-    border-radius: 0.8rem;
+    border-radius: 4vh;
     margin-bottom: 1rem;
     font-size: 1rem; /* input/textarea font-size */
 }
@@ -59,8 +61,8 @@ body {
 .contact-submit-button {
     background: #ffffff;
     color: #333333;
-    padding: 0.8rem 1.2rem;
-    border-radius: 0.8rem;
+    padding: 2vh 4vw;
+    border-radius: 4vh;
     border: none;
     cursor: pointer;
     font-weight: 600;
