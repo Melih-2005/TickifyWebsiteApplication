@@ -7,7 +7,7 @@
             <nav>
                 <a href="/">Home</a>
                 <a href="/pages/aboutUs.php">About Us</a>
-                <a href="#contact">Contact Us</a>
+                <a href="/pages/contact.php">Contact Us</a>
             </nav>
             <div class="header-icons">
                 <?php

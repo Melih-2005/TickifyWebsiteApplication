@@ -1,7 +1,7 @@
 <link rel="stylesheet" href="/styles/footer.css">
 <footer>
-    <a href="#social">Social</a>
-    <a href="#privacy">Privacy Policies</a>
-    <a href="#terms">Terms & Conditions</a>
-    <a href="#imprint">Imprint</a>
+    <a href="/pages/social.php">Social</a>
+    <a href="/pages/privacyPolicies.php">Privacy Policies</a>
+    <a href="/pages/termsAndConditions.php">Terms & Conditions</a>
+    <a href="/pages/imprint.php">Imprint</a>
 </footer>
