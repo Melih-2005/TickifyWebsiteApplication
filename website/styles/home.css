@@ -153,24 +153,3 @@ body {
     color: #333;
     font-size: 2.5vh;
 }
-
-/* Footer */
-footer {
-    background: white;
-    padding: 4vh 3vw;
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    gap: 5vw;
-    border-radius: 2vh;
-}
-
-footer a {
-    text-decoration: none;
-    color: #666;
-    font-size: 2vh;
-}
-
-footer a:hover {
-    color: #667eea;
-}

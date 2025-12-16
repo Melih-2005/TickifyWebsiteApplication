@@ -38,29 +38,6 @@ body {
     line-height: 3vh;
 }
 
-/* Mission Section */
-.mission {
-    background: white;
-    padding: 5vh 4vw;
-    border-radius: 4vh;
-    margin-bottom: 5vh;
-}
-
-.mission h2 {
-    font-size: 4vh;
-    color: #333;
-    margin-bottom: 2vh;
-}
-
-.mission p {
-    font-size: 2vh;
-    color: #666;
-    line-height: 3.5vh;
-    text-align: center;
-    max-width: 70vw;
-    margin: 0 auto;
-}
-
 /* Team Section */
 .team-section {
     background: white;
