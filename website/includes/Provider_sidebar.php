@@ -7,7 +7,7 @@
     <nav class="sidebar-menu">
         <ul>
             <li><a href="Provider_Personal_Information.php">Personal Details</a></li>
-            <li><a href="#">Create Event</a></li>
+            <li><a href="Provider_Create_Event.php">Create Event</a></li>
             <li><a href="Provider_Previous_Events.php">Previous Events</a></li>
             <li><a href="Provider_Upcoming_Events.php">Upcoming Events</a></li>
             <li><a href="Provider_Sales.php">Sales</a></li>
