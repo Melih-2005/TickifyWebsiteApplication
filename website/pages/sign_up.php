@@ -70,11 +70,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors['confirm-password'] = 'Passwords do not match';
     }
     if (!empty($companyName)) {
-        $permissionId = 2; // Default to regular user
-        $accountStatus = 'active'; // Default status
-    } else {
-        $permissionId = 3; // Company user
+        $permissionId = 'provider'; // Provider account
         $accountStatus = 'pending'; // Needs admin approval
+    } else {
+        $permissionId = 'customer'; // Regular customer
+        $accountStatus = 'active'; // Active immediately
     }
 
     if (!$errors) {
