@@ -41,17 +41,41 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['permission_id'] = $user['permission_id'];
             $_SESSION['account_status'] = $user['account_status'];
 
-            // Redirect based on user type
-            if (($user['account_status'] === 'approved') && ($user['permission_id'] === 'provider')) {
-                header("Location: /pages/Provider_Home.php");
-            } else if (($user['account_status'] === 'approved') && ($user['permission_id'] === 'customer')) {
-                header("Location: /index.php");
-            } else if ($user['account_status'] === 'suspended') {
-                header("Location: /pages/Profile_suspended.php");
-            } else if ($user['account_status'] === 'deleted') {
-                header("Location: /pages/Profile_deleted.php");
+            // Redirect based on user type and status
+            // Providers: pending, active, rejected, suspended
+            if ($user['permission_id'] === 'provider') {
+                if ($user['account_status'] === 'active') {
+                    //CHANGE THIS BEFORE I UPDATE DB online
+                    header("Location: /pages/Provider_Home.php");
+                    exit();
+                } else if ($user['account_status'] === 'suspended') {
+                    $credentialErr = "Your account has been suspended. Please contact support.";
+                } else if ($user['account_status'] === 'pending') {
+                    $credentialErr = "Your provider account is pending approval";
+                } else if ($user['account_status'] === 'rejected') {
+                    $credentialErr = "Your provider account has been rejected";
+                }
+            // Customers: active, suspended, deleted
+            } else if ($user['permission_id'] === 'customer') {
+                if ($user['account_status'] === 'active') {
+                    header("Location: /index.php");
+                    exit();
+                } else if ($user['account_status'] === 'suspended') {
+                    $credentialErr = "Your account has been suspended. Please contact support.";
+                } else if ($user['account_status'] === 'deleted') {
+                    $credentialErr = "This account has been deleted and can no longer be accessed";
+                }
+            // Admins: active, suspended, deleted
+            } else if ($user['permission_id'] === 'admin') {
+                if ($user['account_status'] === 'active') {
+                    header("Location: /index.php");
+                    exit();
+                } else if ($user['account_status'] === 'suspended') {
+                    $credentialErr = "Your account has been suspended. Please contact support.";
+                } else if ($user['account_status'] === 'deleted') {
+                    $credentialErr = "This account has been deleted and can no longer be accessed";
+                }
             }
-            exit();
         } else {
             // Invalid credentials
             $credentialErr = "Invalid email or password";
