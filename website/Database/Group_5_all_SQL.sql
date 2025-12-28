@@ -38,8 +38,11 @@ CREATE TABLE user_account (
   --ADDRESS INFORMATION
   billing_address_street_name VARCHAR(128),
   billing_address_street_number VARCHAR(4),
-  billing_address_postal_code VARCHAR(10)
-  billing_address_country VARCHAR(31)
+  billing_address_postal_code VARCHAR(10),
+  billing_address_country VARCHAR(31),
+
+  --PAYMENT INFORMATION
+  default_payment_method VARCHAR(32),
 
   --ADMINISTRATIVE INFORMATION
   permission_id VARCHAR(16) NOT NULL,
@@ -65,7 +68,7 @@ CREATE TABLE user_account (
     )
     OR (
       permission_id = 'provider'
-      AND LOWER(account_status) IN ('pending', 'approved', 'rejected', 'suspended')
+      AND LOWER(account_status) IN ('pending', 'active', 'rejected', 'suspended')
     )
     OR (
       permission_id = 'admin'
@@ -122,7 +125,7 @@ CREATE TABLE event (
   ),
   CONSTRAINT chk_event_total_tickets_positive CHECK (total_tickets > 0),
   CONSTRAINT chk_event_status_enum CHECK (
-    LOWER(event_status) IN ('active', 'cancelled', 'deleted')
+    LOWER(event_status) IN ('active', 'approved', 'cancelled', 'deleted')
   )
 );
 
@@ -229,6 +232,40 @@ CREATE TABLE wishlist (
   CONSTRAINT pk_wishlist PRIMARY KEY (customer_id, event_id),
   CONSTRAINT fk_wishlist_customer FOREIGN KEY (customer_id) REFERENCES user_account(user_id) ON DELETE CASCADE,
   CONSTRAINT fk_wishlist_event FOREIGN KEY (event_id) REFERENCES event(event_id) ON DELETE CASCADE
+);
+
+-- ===========================================================
+--  PROVIDER BANK DETAILS
+-- ===========================================================
+CREATE TABLE provider_bank_details (
+  bank_detail_id SERIAL PRIMARY KEY,
+  provider_id INT NOT NULL UNIQUE,
+  payment_method VARCHAR(64) NOT NULL,
+  bank_account_number VARCHAR(128) NOT NULL,
+  bank_name VARCHAR(128),
+  account_holder_name VARCHAR(128),
+  swift_bic VARCHAR(32),
+  iban VARCHAR(64),
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW(),
+  CONSTRAINT fk_provider_bank_provider FOREIGN KEY (provider_id) REFERENCES user_account(user_id) ON DELETE CASCADE,
+  CONSTRAINT chk_payment_method_enum CHECK (
+    LOWER(payment_method) IN ('bank_transfer', 'sepa', 'wire', 'paypal', 'stripe')
+  )
+);
+
+-- ===========================================================
+--  CONTACT FORM SUBMISSIONS
+-- ===========================================================
+CREATE TABLE contact_form (
+  contact_id SERIAL PRIMARY KEY,
+  name VARCHAR(128) NOT NULL,
+  email VARCHAR(128) NOT NULL,
+  message TEXT NOT NULL,
+  submitted_at TIMESTAMPTZ DEFAULT NOW(),
+  CONSTRAINT chk_contact_email_format CHECK (
+    email ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
+  )
 );
 
 -- ===========================================================
