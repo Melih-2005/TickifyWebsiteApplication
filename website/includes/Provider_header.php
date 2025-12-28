@@ -1,12 +1,13 @@
 <!-- Header -->
 <header>
     <div class="header-div">
+        <link rel="stylesheet" href="/styles/header.css">
         <div class="header-content">
             <div class="logo">Tickify</div>
             <nav>
-                <a href="/">Home</a>
-                <a href="#about">About Us</a>
-                <a href="#contact">Contact Us</a>
+                <a href="/pages/Provider_Home.php">Home</a>
+                <a href="/pages/aboutUs.php">About Us</a>
+                <a href="/pages/contact.php">Contact Us</a>
             </nav>
             <div class="header-icons">
                 <?php

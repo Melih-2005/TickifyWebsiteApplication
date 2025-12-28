@@ -1,3 +1,14 @@
+<?php
+// If a provider is logged in, use the provider header everywhere
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (isset($_SESSION['permission_id']) && $_SESSION['permission_id'] === 'provider') {
+    include_once __DIR__ . '/Provider_header.php';
+    return;
+}
+?>
 <!-- Header -->
 <header>
     <div class="header-div">
