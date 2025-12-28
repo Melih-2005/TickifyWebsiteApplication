@@ -9,11 +9,11 @@
 }
 
 .details-table td {
-    border: 0.3vh solid #ffffff;
+    border: 0.3vh solid rgba(102, 145, 255, 0.5);
     padding: 2.2vh 2vw;
     font-size: 1.2vw;
-    color: #e0e0ff;
-    background: rgba(26, 36, 71, 0.5);
+    color: #333333;
+    background: #ffffff;
     white-space: nowrap;
 }
 
