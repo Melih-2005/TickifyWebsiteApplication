@@ -43,7 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             // Redirect based on user type
             if (($user['account_status'] === 'approved') && ($user['permission_id'] === 'provider')) {
-                header("Location: /pages/Provider_Personal_Information.php");
+                header("Location: /pages/Provider_Home.php");
             } else if (($user['account_status'] === 'approved') && ($user['permission_id'] === 'customer')) {
                 header("Location: /index.php");
             } else if ($user['account_status'] === 'suspended') {

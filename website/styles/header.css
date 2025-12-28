@@ -9,6 +9,15 @@
     border: 0.1vw solid rgb(255 255 255 / 31%);
 }
 
+header,
+.header-content,
+nav,
+.logo,
+.header-icons,
+.icon-btn {
+    font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
 .header-content {
     display: flex;
     justify-content: space-between;
