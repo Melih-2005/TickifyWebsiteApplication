@@ -9,15 +9,15 @@
 }
 
 .details-table thead {
-    background: rgba(45, 93, 161, 0.9);
+    background: #667eea;
 }
 
 .details-table th {
-    border: 0.2vh solid #00e5ff;
+    border: 0.2vh solid rgba(102, 145, 255, 0.5);
     padding: 2vh 1.5vw;
     font-size: 1.1vw;
-    color: #00e5ff;
-    background: rgba(45, 93, 161, 0.7);
+    color: #ffffff;
+    background: #667eea;
     white-space: normal;
     word-wrap: break-word;
     overflow-wrap: break-word;
@@ -26,11 +26,11 @@
 }
 
 .details-table td {
-    border: 0.2vh solid #ffffff;
+    border: 0.2vh solid rgba(102, 145, 255, 0.5);
     padding: 1.8vh 1.5vw;
     font-size: 1vw;
-    color: #e0e0ff;
-    background: rgba(26, 36, 71, 0.5);
+    color: #333333;
+    background: #ffffff;
     white-space: normal;
     word-wrap: break-word;
     overflow-wrap: break-word;
@@ -40,16 +40,16 @@
 /* Detail table specific styling */
 .detail-table td:first-child {
     width: 30%;
-    background: rgba(45, 93, 161, 0.3);
+    background: #f0f0f0;
     font-weight: 600;
 }
 
 .detail-table td:first-child strong {
-    color: #00e5ff;
+    color: #667eea;
 }
 
 .detail-table tr:nth-child(even) td:first-child {
-    background: rgba(45, 93, 161, 0.4);
+    background: #f9f9f9;
 }
 
 /* Details/Summary styling */
@@ -60,7 +60,7 @@ details {
 
 summary {
     text-align: center;
-    color: #00e5ff;
+    color: #667eea;
     font-size: 1.2vw;
     list-style: none;
     padding: 0.5vh 0;
