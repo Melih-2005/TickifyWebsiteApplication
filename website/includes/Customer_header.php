@@ -10,7 +10,7 @@ if (session_status() === PHP_SESSION_NONE) {
         <div class="header-content">
             <div class="logo">Tickify</div>
             <nav>
-                <a href="/pages/index.php">Home</a>
+                <a href="index.php">Home</a>
                 <a href="/pages/aboutUs.php">About Us</a>
                 <a href="/pages/contact.php">Contact Us</a>
             </nav>
