@@ -2,6 +2,33 @@
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
+
+require_once __DIR__ . '/includes/config.php';
+
+$highlight_events = [];
+$highlight_error = '';
+
+try {
+    $db = connect_db();
+    $stmt = $db->prepare("
+        SELECT
+            event_id,
+            event_name,
+            event_date,
+            event_location_name,
+            event_city,
+            event_image
+        FROM event
+        WHERE event_status = 'active'
+        ORDER BY event_date ASC
+        LIMIT 4
+    ");
+    $stmt->execute();
+    $highlight_events = $stmt->fetchAll();
+} catch (PDOException $e) {
+    error_log('Database error: ' . $e->getMessage());
+    $highlight_error = 'Unable to load highlight events.';
+}
 ?>
 
 <!DOCTYPE html>
@@ -62,56 +89,58 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     <div class="container">
 
         <!-- Search Bar PHP müsst ihr machen kein bock -->
-        <div class="search-box">
-            <input type="text" placeholder="Search for Events...">
-            <button>Search</button>
-        </div>
+        <form class="search-box" method="GET" action="/pages/search-test.php">
+            <input type="text" name="search_term" placeholder="Search for Events..." aria-label="Search for events">
+            <input type="hidden" name="eventDateFilterFrom" value="">
+            <input type="hidden" name="eventDateFilterTo" value="">
+            <input type="hidden" name="eventCityFilter" value="">
+            <input type="hidden" name="eventCountryFilter" value="">
+            <input type="hidden" name="eventPriceFilter" value="">
+            <button type="submit" name="search">Search</button>
+        </form>
 
         <!-- Highlights -->
         <h2 class="title">Highlights</h2>
         <div class="event-grid">
 
-            <!-- Müssen aus der DB gezogen werden also die Bilder und infos für das event -->
+            <?php if (!empty($highlight_events)): ?>
+                <?php foreach ($highlight_events as $event): ?>
+                    <?php
+                    $raw_image = $event['event_image'] ? ltrim($event['event_image'], '/') : '';
+                    $image_path = $raw_image ?: 'Images/Profile_picture_space_holder.png';
+                    if ($raw_image) {
+                        $image_file = __DIR__ . '/' . $raw_image;
+                        if (!file_exists($image_file)) {
+                            $image_path = 'Images/Profile_picture_space_holder.png';
+                        }
+                    }
 
-            <!-- Event 1 -->
-            <div class="event-card">
-                <div class="event-image">🎵</div>
-                <div class="event-info">
-                    <h3>Summer Festival 2025</h3>
-                    <p>15. Juli 2025</p>
-                    <p class="location">Berlin, Open Air Arena</p>
+                    $location_parts = [];
+                    if (!empty($event['event_city'])) {
+                        $location_parts[] = $event['event_city'];
+                    }
+                    if (!empty($event['event_location_name'])) {
+                        $location_parts[] = $event['event_location_name'];
+                    }
+                    $location_label = $location_parts ? implode(', ', $location_parts) : 'Location TBA';
+                    $date_label = $event['event_date'] ? date('d.m.Y', strtotime($event['event_date'])) : 'Date TBA';
+                    ?>
+                    <a class="event-card" href="/pages/Event_Details.php?id=<?= (int)$event['event_id'] ?>">
+                        <div class="event-image">
+                            <img src="/<?= htmlspecialchars($image_path) ?>" alt="<?= htmlspecialchars($event['event_name']) ?>">
+                        </div>
+                        <div class="event-info">
+                            <h3><?= htmlspecialchars($event['event_name']) ?></h3>
+                            <p><?= htmlspecialchars($date_label) ?></p>
+                            <p class="location"><?= htmlspecialchars($location_label) ?></p>
+                        </div>
+                    </a>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <div class="event-empty">
+                    <p><?= htmlspecialchars($highlight_error ?: 'No highlight events available yet.') ?></p>
                 </div>
-            </div>
-
-            <!-- Event 2 -->
-            <div class="event-card">
-                <div class="event-image">🎸</div>
-                <div class="event-info">
-                    <h3>Rock Konzert Live</h3>
-                    <p>22. August 2025</p>
-                    <p class="location">Hamburg, Stadtpark</p>
-                </div>
-            </div>
-
-            <!-- Event 3 -->
-            <div class="event-card">
-                <div class="event-image">🎭</div>
-                <div class="event-info">
-                    <h3>Theater Night</h3>
-                    <p>5. September 2025</p>
-                    <p class="location">München, Staatstheater</p>
-                </div>
-            </div>
-
-            <!-- Event 4 -->
-            <div class="event-card">
-                <div class="event-image">🎪</div>
-                <div class="event-info">
-                    <h3>Comedy Special</h3>
-                    <p>12. Oktober 2025</p>
-                    <p class="location">Köln, Arena</p>
-                </div>
-            </div>
+            <?php endif; ?>
 
         </div>
 
