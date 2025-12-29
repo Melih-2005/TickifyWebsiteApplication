@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
 
 $emailErr = $passwordErr = "";
 $credentialErr = "";
@@ -155,9 +157,7 @@ function test_input($login_credentials)
                             </span>
                         </div>
                         <span class="credential-error">
-                            <?php echo "<p>$credentialErr</p>"; ?>
                             <?php echo '<p>' . htmlspecialchars($credentialErr) . '</p>'; ?>
-                            <input type="submit" value="Login" class="signin-submit-button">
                         </span>
                         <input type="submit" value="Login" class="signin-submit-button">
                     </form>
