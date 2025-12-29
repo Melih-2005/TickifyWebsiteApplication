@@ -15,8 +15,8 @@ if (!isset($_SESSION['user_id']) || $_SESSION['permission_id'] !== 'provider') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Provider Dashboard</title>
     <link rel="stylesheet" href="../styles/header.css">
-    <link rel="stylesheet" href="../styles/Provider_common.css">
-    <link rel="stylesheet" href="../styles/Provider_Home.css">
+    <link rel="stylesheet" href="../styles/common.css">
+    <link rel="stylesheet" href="../styles/Provider.css">
 </head>
 <body>
     <?php include_once '../includes/Provider_header.php'; ?>
@@ -43,7 +43,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['permission_id'] !== 'provider') {
             </div>
 
             <section class="quick-links">
-                <a class="quick-card" href="Provider_Personal_Information.php">
+                <a class="quick-card" href="personal_information.php">
                     <span class="card-title">Account</span>
                     <span class="card-desc">Profile and company info</span>
                 </a>
@@ -62,7 +62,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['permission_id'] !== 'provider') {
             </section>
         </main>
 
-        <?php include_once '../includes/Provider_Footer.php'; ?>
+        <?php include_once '../includes/footer.php'; ?>
     </div>
 </body>
 </html>

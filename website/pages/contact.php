@@ -54,13 +54,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>Contact Us - Tickify</title>
     <link rel="icon" type="image/x-icon" href="/Images/tickify logo squared.png">
     <link rel="stylesheet" href="/styles/contactUs.css">
+    <link rel="stylesheet" href="/styles/footer.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
 </head>
 
 <body>
     <?php
     //Dir is for including header from correct path
-    include __DIR__ . '/../includes/header.php';
+    include __DIR__ . '/../includes/General_header.php';
     ?>
     <main class="container">
         <h1>Contact Us</h1>

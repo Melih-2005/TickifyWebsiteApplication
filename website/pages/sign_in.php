@@ -100,11 +100,12 @@ function test_input($login_credentials)
     <link rel="icon" type="image/x-icon" href="/Images/tickify logo squared.png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="/styles/sign_in.css">
+    <link rel="stylesheet" href="/styles/footer.css">
     <script src="/javascript/sign_in.js" defer></script>
 </head>
 
 <body class="login">
-    <?php include __DIR__ . '/../includes/header.php'; ?>
+    <?php include __DIR__ . '/../includes/General_header.php'; ?>
     <main class="login-card">
         <div class="login-left-panel">
             <div class="login-left-top-section">
