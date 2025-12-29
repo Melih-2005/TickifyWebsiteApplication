@@ -1,3 +1,8 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!-- Header -->
 <header>
     <div class="header-div">
@@ -10,18 +15,9 @@
                 <a href="/pages/contact.php">Contact Us</a>
             </nav>
             <div class="header-icons">
-                <?php
-
-                if (isset($_SESSION['email'])) {
-                    echo '<div class="icon-btn">';
-                    echo '<a href="/includes/logout.php">🚪</a>';
-                    echo '</div>';
-                } else {
-                    echo '<div class="icon-btn">';
-                    echo '<a href="/pages/sign_in.php">👤</a>';
-                    echo '</div>';
-                }
-                ?>
+                <div class="icon-btn">
+                    <a href="/pages/personal_information.php">👤</a>
+                </div>
             </div>
         </div>
     </div>
