@@ -3,86 +3,88 @@ session_start();
 
 include_once '../includes/config.php';
 
-// Check if user is logged in and is a provider
-if (!isset($_SESSION['user_id']) || $_SESSION['permission_id'] !== 'provider') {
+// Check if user is logged in
+if (!isset($_SESSION['user_id'])) {
     header("Location: /pages/sign_in.php");
     exit();
 }
 
+$permission = $_SESSION['permission_id'];
+$user_id = $_SESSION['user_id'];
+
 // Initialize variables
-$provider_id = 'N/A';
+$id_label = $permission === 'provider' ? 'Provider ID' : 'Customer ID';
+$id_value = 'N/A';
 $full_name = 'N/A';
 $address = 'N/A';
-$company = 'N/A';
+$company = '';
 $phone = 'N/A';
 $email = 'N/A';
 $error = '';
 
-// Connect to database and fetch provider data
+// Connect to database and fetch user data
 try {
     $pdo = connect_db();
 
-    // Use prepared statement to fetch the logged-in provider's data
-    $stmt = $pdo->prepare("
-        SELECT 
+    // Query differs slightly for providers (include company)
+    $query = "
+        SELECT
             user_id,
             first_name,
             last_name,
             email,
-            phone_number,
-            company_name
-        FROM user_account 
+            phone_number" .
+        ($permission === 'provider' ? ", company_name" : "") . "
+        FROM user_account
         WHERE user_id = :user_id AND permission_id = :permission
         LIMIT 1
-    ");
+    ";
 
+    $stmt = $pdo->prepare($query);
     $stmt->execute([
-        'user_id' => $_SESSION['user_id'],
-        'permission' => 'provider'
+        'user_id' => $user_id,
+        'permission' => $permission
     ]);
 
     if ($row = $stmt->fetch()) {
-        $provider_id = $row['user_id'];
+        $id_value = $row['user_id'];
         $full_name = $row['first_name'] . ' ' . $row['last_name'];
         $email = $row['email'];
         $phone = $row['phone_number'] ?? 'Not provided';
-        $company = $row['company_name'] ?? 'Not provided';
+        if ($permission === 'provider') {
+            $company = $row['company_name'] ?? 'Not provided';
+        }
         $address = 'Not provided';
     } else {
-        $error = 'Provider account not found';
+        $error = ucfirst($permission) . ' account not found';
     }
 } catch (PDOException $e) {
-    // Don't expose database errors to users in production
     error_log('Database error: ' . $e->getMessage());
-    $error = 'Unable to load provider information';
+    $error = 'Unable to load ' . $permission . ' information';
 }
 ?>
-<!-- 
-===========================================================
-HTML STRUCTURE
-===========================================================
-This section displays the provider information retrieved from the database.
-Uses CSS Grid layout for responsive design.
--->
 <!DOCTYPE html>
 <html lang="en-UK">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Provider</title>
+    <title><?php echo ucfirst($permission); ?> Personal Information</title>
     <link rel="stylesheet" href="../styles/header.css">
-    <link rel="stylesheet" href="../styles/Provider_common.css">
-    <link rel="stylesheet" href="../styles/Provider_Personal_Information.css">
+    <link rel="stylesheet" href="../styles/common.css">
+    <link rel="stylesheet" href="../styles/Personal_Information.css">
 </head>
 
 <body>
-    <?php include_once '../includes/Provider_header.php'; ?>
+    <?php 
+    $include_type = $_SESSION['permission_id'] === 'provider' ? 'Provider' : 'Customer';
+    include_once "../includes/{$include_type}_header.php"; 
+    ?>
     <!-- Main grid container - uses CSS Grid for layout -->
     <div class="main-grid">
 
         <!-- ============= SIDEBAR NAVIGATION ============= -->
-        <?php include_once '../includes/Provider_sidebar.php'; ?>
+        <?php include_once "../includes/{$include_type}_sidebar.php"; ?>
 
         <!-- ============= MAIN CONTENT AREA ============= -->
         <main class="content-area">
@@ -95,12 +97,11 @@ Uses CSS Grid layout for responsive design.
                 </p>
             <?php endif; ?>
 
-            <!-- Provider information table -->
-            <!-- Data is dynamically inserted using PHP echo statements -->
+            <!-- User information table -->
             <table class="details-table">
                 <tr>
-                    <td>Provider ID</td>
-                    <td><?php echo htmlspecialchars($provider_id); ?></td>
+                    <td><?php echo htmlspecialchars($id_label); ?></td>
+                    <td><?php echo htmlspecialchars($id_value); ?></td>
                 </tr>
                 <tr>
                     <td>First name, Last name</td>
@@ -110,10 +111,12 @@ Uses CSS Grid layout for responsive design.
                     <td>Address</td>
                     <td><?php echo htmlspecialchars($address); ?></td>
                 </tr>
+                <?php if ($permission === 'provider'): ?>
                 <tr>
                     <td>Company</td>
                     <td><?php echo htmlspecialchars($company); ?></td>
                 </tr>
+                <?php endif; ?>
                 <tr>
                     <td>Phone number</td>
                     <td><?php echo htmlspecialchars($phone); ?></td>
@@ -126,7 +129,7 @@ Uses CSS Grid layout for responsive design.
         </main>
 
         <!-- ============= FOOTER SECTION ============= -->
-        <?php include_once '../includes/Provider_Footer.php'; ?>
+        <?php include_once '../includes/footer.php'; ?>
     </div>
 </body>
 
