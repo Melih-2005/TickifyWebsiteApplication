@@ -68,8 +68,8 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Provider - Previous Events</title>
     <link rel="stylesheet" href="../styles/header.css">
-    <link rel="stylesheet" href="../styles/Provider_common.css">
-    <link rel="stylesheet" href="../styles/Provider_Previous_Events.css">
+    <link rel="stylesheet" href="../styles/common.css">
+    <link rel="stylesheet" href="../styles/Provider.css">
 </head>
 
 <body>
@@ -201,7 +201,7 @@ try {
         </main>
 
         <!-- ============= FOOTER SECTION ============= -->
-        <?php include_once '../includes/Provider_Footer.php'; ?>
+        <?php include_once '../includes/footer.php'; ?>
     </div>
 </body>
 

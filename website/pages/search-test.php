@@ -100,6 +100,7 @@ if (isset($_POST['search'])) {
     <link rel="icon" type="image/x-icon" href="/Images/tickify logo squared.png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="/styles/search-test.css">
+    <link rel="stylesheet" href="/styles/footer.css">
     <title>Tickify - Search Events</title>
     <script src="/javascript/search-test.js" defer></script>
     <script src="/javascript/price-range-slider.js" defer></script>
@@ -107,7 +108,7 @@ if (isset($_POST['search'])) {
 
 <body>
     <?php
-    include __DIR__ . '/../includes/header.php';
+    include __DIR__ . '/../includes/General_header.php';
     ?>
 
     <main>
