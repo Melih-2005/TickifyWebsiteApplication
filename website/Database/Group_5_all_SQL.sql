@@ -255,6 +255,40 @@ CREATE TABLE provider_bank_details (
 );
 
 -- ===========================================================
+--  CUSTOMER BANK DETAILS
+-- ===========================================================
+CREATE TABLE customer_bank_details (
+  bank_detail_id SERIAL PRIMARY KEY,
+  customer_id INT NOT NULL UNIQUE,
+  payment_method VARCHAR(64) NOT NULL,
+  bank_account_number VARCHAR(128) NOT NULL,
+  bank_name VARCHAR(128),
+  account_holder_name VARCHAR(128),
+  swift_bic VARCHAR(32),
+  iban VARCHAR(64),
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW(),
+  CONSTRAINT fk_customer_bank_customer FOREIGN KEY (customer_id) REFERENCES user_account(user_id) ON DELETE CASCADE,
+  CONSTRAINT chk_customer_payment_method_enum CHECK (
+    LOWER(payment_method) IN ('bank_transfer', 'sepa', 'wire', 'paypal', 'stripe', 'credit_card')
+  )
+);
+
+-- ===========================================================
+--  CONTACT FORM SUBMISSIONS
+-- ===========================================================
+CREATE TABLE contact_form (
+  contact_id SERIAL PRIMARY KEY,
+  name VARCHAR(128) NOT NULL,
+  email VARCHAR(128) NOT NULL,
+  message TEXT NOT NULL,
+  submitted_at TIMESTAMPTZ DEFAULT NOW(),
+  CONSTRAINT chk_contact_email_format CHECK (
+    email ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
+  )
+);
+
+-- ===========================================================
 --  CONTACT FORM SUBMISSIONS
 -- ===========================================================
 CREATE TABLE contact_form (
