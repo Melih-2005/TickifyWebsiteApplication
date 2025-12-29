@@ -16,20 +16,70 @@ $id_column = $permission === 'provider' ? 'provider_id' : 'customer_id';
 // Initialize variables
 $payment_method = '';
 $bank_account = '';
+$iban = '';
+$bank_name = '';
+$account_holder_name = '';
+$swift_bic = '';
 $error = '';
 $success = '';
 $has_payment_info = false;
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $payment_method = trim($_POST['payment_method'] ?? '');
+    $payment_method = strtolower(trim($_POST['payment_method'] ?? ''));
     $bank_account = trim($_POST['bank_account'] ?? '');
+    $iban = trim($_POST['iban'] ?? '');
+    $bank_name = trim($_POST['bank_name'] ?? '');
+    $account_holder_name = trim($_POST['account_holder_name'] ?? '');
+    $swift_bic = trim($_POST['swift_bic'] ?? '');
     
     if (empty($payment_method)) {
         $error = 'Payment method is required';
-    } elseif (empty($bank_account)) {
-        $error = 'Bank account is required';
     } else {
+        // Validate required fields per payment method
+        switch ($payment_method) {
+            case 'sepa':
+                if (empty($iban)) {
+                    $error = 'IBAN is required for SEPA payments';
+                } elseif (empty($account_holder_name)) {
+                    $error = 'Account holder name is required for SEPA payments';
+                }
+                break;
+            case 'wire':
+                if (empty($bank_name)) {
+                    $error = 'Bank name is required for wire transfers';
+                } elseif (empty($swift_bic)) {
+                    $error = 'SWIFT/BIC is required for wire transfers';
+                } elseif (empty($bank_account)) {
+                    $error = 'Bank account number is required for wire transfers';
+                }
+                break;
+            case 'bank_transfer':
+                if (empty($bank_name)) {
+                    $error = 'Bank name is required for bank transfers';
+                } elseif (empty($account_holder_name)) {
+                    $error = 'Account holder name is required for bank transfers';
+                } elseif (empty($bank_account)) {
+                    $error = 'Bank account number is required for bank transfers';
+                }
+                break;
+            case 'credit_card':
+                if (empty($bank_account)) {
+                    $error = 'Card number is required';
+                }
+                break;
+            case 'paypal':
+            case 'stripe':
+                if (empty($bank_account)) {
+                    $error = 'Account identifier is required';
+                }
+                break;
+            default:
+                $error = 'Unsupported payment method';
+        }
+    }
+
+    if (empty($error)) {
         try {
             $pdo = connect_db();
             
@@ -39,35 +89,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             if ($checkStmt->fetch()) {
                 // Update existing record
-                $stmt = $pdo->prepare("
-                    UPDATE $table 
-                    SET payment_method = :payment_method, 
-                        bank_account_number = :bank_account,
-                        updated_at = NOW()
-                    WHERE $id_column = :user_id
-                ");
-                $stmt->execute([
-                    'payment_method' => $payment_method,
-                    'bank_account' => $bank_account,
-                    'user_id' => $_SESSION['user_id']
-                ]);
+                    $stmt = $pdo->prepare("
+                        UPDATE $table 
+                        SET payment_method = :payment_method, 
+                            bank_account_number = :bank_account,
+                            bank_name = :bank_name,
+                            account_holder_name = :account_holder_name,
+                            swift_bic = :swift_bic,
+                            iban = :iban,
+                            updated_at = NOW()
+                        WHERE $id_column = :user_id
+                    ");
+                    $stmt->execute([
+                        'payment_method' => $payment_method,
+                        'bank_account' => $bank_account,
+                        'bank_name' => $bank_name ?: null,
+                        'account_holder_name' => $account_holder_name ?: null,
+                        'swift_bic' => $swift_bic ?: null,
+                        'iban' => $iban ?: null,
+                        'user_id' => $_SESSION['user_id']
+                    ]);
                 $success = 'Bank details updated successfully';
             } else {
                 // Insert new record
-                $stmt = $pdo->prepare("
-                    INSERT INTO $table ($id_column, payment_method, bank_account_number)
-                    VALUES (:user_id, :payment_method, :bank_account)
-                ");
-                $stmt->execute([
-                    'user_id' => $_SESSION['user_id'],
-                    'payment_method' => $payment_method,
-                    'bank_account' => $bank_account
-                ]);
+                    $stmt = $pdo->prepare("
+                        INSERT INTO $table ($id_column, payment_method, bank_account_number, bank_name, account_holder_name, swift_bic, iban)
+                        VALUES (:user_id, :payment_method, :bank_account, :bank_name, :account_holder_name, :swift_bic, :iban)
+                    ");
+                    $stmt->execute([
+                        'user_id' => $_SESSION['user_id'],
+                        'payment_method' => $payment_method,
+                        'bank_account' => $bank_account,
+                        'bank_name' => $bank_name ?: null,
+                        'account_holder_name' => $account_holder_name ?: null,
+                        'swift_bic' => $swift_bic ?: null,
+                        'iban' => $iban ?: null,
+                    ]);
                 $success = 'Bank details added successfully';
             }
         } catch (PDOException $e) {
             error_log('Database error: ' . $e->getMessage());
-            $error = 'Unable to save bank details';
+            $error = 'Unable to save bank details: ' . $e->getMessage();
         }
     }
 }
@@ -75,16 +137,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Load existing bank details
 try {
     $pdo = connect_db();
-    $stmt = $pdo->prepare("SELECT payment_method, bank_account_number FROM $table WHERE $id_column = :user_id LIMIT 1");
+    $stmt = $pdo->prepare("SELECT payment_method, bank_account_number, bank_name, account_holder_name, swift_bic, iban FROM $table WHERE $id_column = :user_id LIMIT 1");
     $stmt->execute(['user_id' => $_SESSION['user_id']]);
     
     if ($row = $stmt->fetch()) {
         $payment_method = $row['payment_method'];
         $bank_account = $row['bank_account_number'];
+        $bank_name = $row['bank_name'] ?? '';
+        $account_holder_name = $row['account_holder_name'] ?? '';
+        $swift_bic = $row['swift_bic'] ?? '';
+        $iban = $row['iban'] ?? '';
         $has_payment_info = true;
     }
 } catch (PDOException $e) {
     error_log('Database error: ' . $e->getMessage());
+}
+
+// Determine view vs edit mode: default to view when data exists, edit when requested or no data yet
+$is_editing = (isset($_GET['edit']) && $_GET['edit'] === '1') || !$has_payment_info;
+
+// Helper to display friendly payment method labels
+function display_payment_method($value) {
+    $map = [
+        'bank_transfer' => 'Bank Transfer',
+        'sepa' => 'SEPA',
+        'wire' => 'Wire Transfer',
+        'paypal' => 'PayPal',
+        'stripe' => 'Stripe',
+        'credit_card' => 'Credit Card',
+    ];
+    $key = strtolower(trim($value ?? ''));
+    return $map[$key] ?? $value;
 }
 ?>
 <!DOCTYPE html>
@@ -129,35 +212,183 @@ try {
             <?php endif; ?>
 
             <!-- Bank details form -->
-            <form method="POST" action="">
-                <table class="details-table">
-                    <tr>
-                        <td>Payment Method</td>
-                        <td>
-                            <select name="payment_method" required>
-                                <option value="">Select Payment Method</option>
-                                <option value="bank_transfer" <?php echo $payment_method === 'bank_transfer' ? 'selected' : ''; ?>>Bank Transfer</option>
-                                <option value="sepa" <?php echo $payment_method === 'sepa' ? 'selected' : ''; ?>>SEPA</option>
-                                <option value="wire" <?php echo $payment_method === 'wire' ? 'selected' : ''; ?>>Wire Transfer</option>
-                                <option value="paypal" <?php echo $payment_method === 'paypal' ? 'selected' : ''; ?>>PayPal</option>
-                                <option value="stripe" <?php echo $payment_method === 'stripe' ? 'selected' : ''; ?>>Stripe</option>
-                                <?php if ($permission === 'customer'): ?>
-                                <option value="credit_card" <?php echo $payment_method === 'credit_card' ? 'selected' : ''; ?>>Credit Card</option>
-                                <?php endif; ?>
-                            </select>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Bank Account Number</td>
-                        <td>
-                            <input type="text" name="bank_account" value="<?php echo htmlspecialchars($bank_account); ?>" required>
-                        </td>
-                    </tr>
-                </table>
-                <div style="text-align: center; margin-top: 3vh;">
-                    <button type="submit" class="submit-btn"><?php echo $has_payment_info ? 'Update' : 'Add'; ?> Bank Details</button>
-                </div>
-            </form>
+                <?php if ($is_editing): ?>
+                    <!-- Bank details form (Edit/Add mode) -->
+                    <form method="POST" action="bank_details.php">
+                        <table class="details-table">
+                            <tr>
+                                <td>Payment Method</td>
+                                <td>
+                                    <select name="payment_method" required>
+                                        <option value="">Select Payment Method</option>
+                                        <option value="bank_transfer" <?php echo strtolower($payment_method) === 'bank_transfer' ? 'selected' : ''; ?>>Bank Transfer</option>
+                                        <option value="sepa" <?php echo strtolower($payment_method) === 'sepa' ? 'selected' : ''; ?>>SEPA</option>
+                                        <option value="wire" <?php echo strtolower($payment_method) === 'wire' ? 'selected' : ''; ?>>Wire Transfer</option>
+                                        <option value="paypal" <?php echo strtolower($payment_method) === 'paypal' ? 'selected' : ''; ?>>PayPal</option>
+                                        <option value="stripe" <?php echo strtolower($payment_method) === 'stripe' ? 'selected' : ''; ?>>Stripe</option>
+                                        <?php if ($permission === 'customer'): ?>
+                                        <option value="credit_card" <?php echo strtolower($payment_method) === 'credit_card' ? 'selected' : ''; ?>>Credit Card</option>
+                                        <?php endif; ?>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr id="row-bank-name">
+                                <td>Bank Name</td>
+                                <td>
+                                    <input type="text" name="bank_name" value="<?php echo htmlspecialchars($bank_name); ?>">
+                                </td>
+                            </tr>
+                            <tr id="row-account-holder-name">
+                                <td>Account Holder Name</td>
+                                <td>
+                                    <input type="text" name="account_holder_name" value="<?php echo htmlspecialchars($account_holder_name); ?>">
+                                </td>
+                            </tr>
+                            <tr id="row-swift-bic">
+                                <td>SWIFT/BIC</td>
+                                <td>
+                                    <input type="text" name="swift_bic" value="<?php echo htmlspecialchars($swift_bic); ?>">
+                                </td>
+                            </tr>
+                            <tr id="row-iban">
+                                <td>IBAN</td>
+                                <td>
+                                    <input type="text" name="iban" value="<?php echo htmlspecialchars($iban); ?>">
+                                </td>
+                            </tr>
+                            <tr id="row-bank-account">
+                                <td id="label-bank-account">Bank Account Number</td>
+                                <td>
+                                    <input type="text" name="bank_account" value="<?php echo htmlspecialchars($bank_account); ?>">
+                                </td>
+                            </tr>
+                        </table>
+                        <div style="text-align: center; margin-top: 3vh;">
+                            <button type="submit" class="submit-btn"><?php echo $has_payment_info ? 'Update' : 'Add'; ?> Bank Details</button>
+                        </div>
+                    </form>
+                    <script>
+                        (function(){
+                            function updateFieldVisibility(method){
+                                var show = function(id, visible){
+                                    var el = document.getElementById(id);
+                                    if (!el) return;
+                                    el.style.display = visible ? '' : 'none';
+                                };
+                                var label = document.getElementById('label-bank-account');
+                                // Defaults
+                                show('row-bank-name', false);
+                                show('row-account-holder-name', false);
+                                show('row-swift-bic', false);
+                                show('row-iban', false);
+                                show('row-bank-account', false);
+                                if (label) label.textContent = 'Bank Account Number';
+
+                                switch ((method||'').toLowerCase()){
+                                    case 'sepa':
+                                        show('row-iban', true);
+                                        show('row-account-holder-name', true);
+                                        // No bank account number for SEPA
+                                        break;
+                                    case 'wire':
+                                        show('row-bank-name', true);
+                                        show('row-swift-bic', true);
+                                        show('row-bank-account', true);
+                                        if (label) label.textContent = 'Bank Account Number';
+                                        break;
+                                    case 'bank_transfer':
+                                        show('row-bank-name', true);
+                                        show('row-account-holder-name', true);
+                                        show('row-bank-account', true);
+                                        if (label) label.textContent = 'Bank Account Number';
+                                        break;
+                                    case 'credit_card':
+                                        show('row-bank-account', true);
+                                        if (label) label.textContent = 'Card Number';
+                                        break;
+                                    case 'paypal':
+                                    case 'stripe':
+                                        show('row-bank-account', true);
+                                        if (label) label.textContent = 'Account Identifier';
+                                        break;
+                                    default:
+                                        // Unknown method -> hide all optional
+                                        break;
+                                }
+                            }
+                            var select = document.querySelector('select[name="payment_method"]');
+                            if (select){
+                                updateFieldVisibility(select.value);
+                                select.addEventListener('change', function(){
+                                    updateFieldVisibility(select.value);
+                                });
+                            }
+                        })();
+                    </script>
+                <?php else: ?>
+                    <!-- Read-only view (matches other details tables) -->
+                    <table class="details-table">
+                        <tr>
+                            <td>Payment Method</td>
+                            <td><?php echo htmlspecialchars(display_payment_method($payment_method)); ?></td>
+                        </tr>
+                        <?php $pm = strtolower($payment_method); ?>
+                        <?php if ($pm === 'sepa'): ?>
+                        <tr>
+                            <td>IBAN</td>
+                            <td><?php echo htmlspecialchars($iban); ?></td>
+                        </tr>
+                        <tr>
+                            <td>Account Holder Name</td>
+                            <td><?php echo htmlspecialchars($account_holder_name); ?></td>
+                        </tr>
+                        <?php elseif ($pm === 'wire'): ?>
+                        <tr>
+                            <td>Bank Name</td>
+                            <td><?php echo htmlspecialchars($bank_name); ?></td>
+                        </tr>
+                        <tr>
+                            <td>SWIFT/BIC</td>
+                            <td><?php echo htmlspecialchars($swift_bic); ?></td>
+                        </tr>
+                        <tr>
+                            <td>Bank Account Number</td>
+                            <td><?php echo htmlspecialchars($bank_account); ?></td>
+                        </tr>
+                        <?php elseif ($pm === 'bank_transfer'): ?>
+                        <tr>
+                            <td>Bank Name</td>
+                            <td><?php echo htmlspecialchars($bank_name); ?></td>
+                        </tr>
+                        <tr>
+                            <td>Account Holder Name</td>
+                            <td><?php echo htmlspecialchars($account_holder_name); ?></td>
+                        </tr>
+                        <tr>
+                            <td>Bank Account Number</td>
+                            <td><?php echo htmlspecialchars($bank_account); ?></td>
+                        </tr>
+                        <?php elseif ($pm === 'credit_card'): ?>
+                        <tr>
+                            <td>Card Number</td>
+                            <td><?php echo htmlspecialchars($bank_account); ?></td>
+                        </tr>
+                        <?php elseif ($pm === 'paypal' || $pm === 'stripe'): ?>
+                        <tr>
+                            <td>Account Identifier</td>
+                            <td><?php echo htmlspecialchars($bank_account); ?></td>
+                        </tr>
+                        <?php else: ?>
+                        <tr>
+                            <td>Details</td>
+                            <td><?php echo htmlspecialchars($bank_account); ?></td>
+                        </tr>
+                        <?php endif; ?>
+                    </table>
+                    <div style="text-align: center; margin-top: 2vh;">
+                        <a href="/pages/bank_details.php?edit=1" class="submit-btn" style="text-decoration:none; display:inline-block;">Edit Bank Details</a>
+                    </div>
+                <?php endif; ?>
         </main>
 
         <!-- ============= FOOTER SECTION ============= -->
