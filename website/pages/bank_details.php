@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
 
 include_once '../includes/config.php';
 
@@ -69,9 +71,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 break;
             case 'paypal':
-            case 'stripe':
                 if (empty($bank_account)) {
-                    $error = 'Account identifier is required';
+                    $error = 'PayPal email is required';
+                } elseif (!filter_var($bank_account, FILTER_VALIDATE_EMAIL)) {
+                    $error = 'Please provide a valid PayPal email address';
                 }
                 break;
             default:
@@ -81,6 +84,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($error)) {
         try {
+            // Ensure NOT NULL column is satisfied for SEPA by using IBAN as account number
+            if ($payment_method === 'sepa' && (empty($bank_account))) {
+                $bank_account = $iban;
+            }
             $pdo = connect_db();
             
             // Check if bank details already exist
@@ -163,7 +170,6 @@ function display_payment_method($value) {
         'sepa' => 'SEPA',
         'wire' => 'Wire Transfer',
         'paypal' => 'PayPal',
-        'stripe' => 'Stripe',
         'credit_card' => 'Credit Card',
     ];
     $key = strtolower(trim($value ?? ''));
@@ -225,7 +231,6 @@ function display_payment_method($value) {
                                         <option value="sepa" <?php echo strtolower($payment_method) === 'sepa' ? 'selected' : ''; ?>>SEPA</option>
                                         <option value="wire" <?php echo strtolower($payment_method) === 'wire' ? 'selected' : ''; ?>>Wire Transfer</option>
                                         <option value="paypal" <?php echo strtolower($payment_method) === 'paypal' ? 'selected' : ''; ?>>PayPal</option>
-                                        <option value="stripe" <?php echo strtolower($payment_method) === 'stripe' ? 'selected' : ''; ?>>Stripe</option>
                                         <?php if ($permission === 'customer'): ?>
                                         <option value="credit_card" <?php echo strtolower($payment_method) === 'credit_card' ? 'selected' : ''; ?>>Credit Card</option>
                                         <?php endif; ?>
@@ -259,7 +264,7 @@ function display_payment_method($value) {
                             <tr id="row-bank-account">
                                 <td id="label-bank-account">Bank Account Number</td>
                                 <td>
-                                    <input type="text" name="bank_account" value="<?php echo htmlspecialchars($bank_account); ?>">
+                                    <input type="text" name="bank_account" value="<?php echo htmlspecialchars($bank_account); ?>" placeholder="e.g. name@example.com">
                                 </td>
                             </tr>
                         </table>
@@ -307,7 +312,6 @@ function display_payment_method($value) {
                                         if (label) label.textContent = 'Card Number';
                                         break;
                                     case 'paypal':
-                                    case 'stripe':
                                         show('row-bank-account', true);
                                         if (label) label.textContent = 'Account Identifier';
                                         break;
@@ -373,7 +377,7 @@ function display_payment_method($value) {
                             <td>Card Number</td>
                             <td><?php echo htmlspecialchars($bank_account); ?></td>
                         </tr>
-                        <?php elseif ($pm === 'paypal' || $pm === 'stripe'): ?>
+                        <?php elseif ($pm === 'paypal'): ?>
                         <tr>
                             <td>Account Identifier</td>
                             <td><?php echo htmlspecialchars($bank_account); ?></td>

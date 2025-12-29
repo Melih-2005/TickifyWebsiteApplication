@@ -250,7 +250,7 @@ CREATE TABLE provider_bank_details (
   updated_at TIMESTAMPTZ DEFAULT NOW(),
   CONSTRAINT fk_provider_bank_provider FOREIGN KEY (provider_id) REFERENCES user_account(user_id) ON DELETE CASCADE,
   CONSTRAINT chk_payment_method_enum CHECK (
-    LOWER(payment_method) IN ('bank_transfer', 'sepa', 'wire', 'paypal', 'stripe')
+    LOWER(payment_method) IN ('bank_transfer', 'sepa', 'wire', 'paypal')
   )
 );
 
@@ -270,7 +270,7 @@ CREATE TABLE customer_bank_details (
   updated_at TIMESTAMPTZ DEFAULT NOW(),
   CONSTRAINT fk_customer_bank_customer FOREIGN KEY (customer_id) REFERENCES user_account(user_id) ON DELETE CASCADE,
   CONSTRAINT chk_customer_payment_method_enum CHECK (
-    LOWER(payment_method) IN ('bank_transfer', 'sepa', 'wire', 'paypal', 'stripe', 'credit_card')
+    LOWER(payment_method) IN ('bank_transfer', 'sepa', 'wire', 'paypal', 'credit_card')
   )
 );
 
@@ -484,3 +484,93 @@ CREATE TRIGGER trg_hash_password
   BEFORE INSERT OR UPDATE OF user_password ON user_account
   FOR EACH ROW
   EXECUTE FUNCTION hash_password();
+
+-- ===========================================================
+--  BANK DATA VALIDATION (Simplified)
+--  Triggers for provider_bank_details and customer_bank_details
+-- ===========================================================
+-- Note: simplified checks only enforce length and allow alphanumeric characters.
+
+CREATE OR REPLACE FUNCTION validate_bank_details()
+RETURNS TRIGGER AS $$
+DECLARE
+  pm TEXT;
+BEGIN
+  pm := LOWER(COALESCE(NEW.payment_method, ''));
+  IF pm = '' THEN
+    RAISE EXCEPTION 'payment_method is required';
+  END IF;
+
+  IF NEW.bank_name IS NOT NULL AND LENGTH(TRIM(NEW.bank_name)) < 2 THEN
+    RAISE EXCEPTION 'bank_name must have at least 2 characters';
+  END IF;
+  IF NEW.account_holder_name IS NOT NULL AND LENGTH(TRIM(NEW.account_holder_name)) < 2 THEN
+    RAISE EXCEPTION 'account_holder_name must have at least 2 characters';
+  END IF;
+
+  IF pm = 'sepa' THEN
+    -- IBAN: 15-34 alphanumeric, no special characters
+    IF NEW.iban IS NULL OR UPPER(REGEXP_REPLACE(NEW.iban, '\\s+', '', 'g')) !~ '^[A-Z0-9]{15,34}$' THEN
+      RAISE EXCEPTION 'IBAN must be 15-34 alphanumeric characters';
+    END IF;
+    IF NEW.account_holder_name IS NULL OR TRIM(NEW.account_holder_name) = '' THEN
+      RAISE EXCEPTION 'Account holder name required for SEPA';
+    END IF;
+    IF NEW.bank_account_number IS NULL OR TRIM(NEW.bank_account_number) = '' THEN
+      NEW.bank_account_number := NEW.iban;
+    END IF;
+
+  ELSIF pm = 'wire' THEN
+    IF NEW.bank_name IS NULL OR TRIM(NEW.bank_name) = '' THEN
+      RAISE EXCEPTION 'Bank name required for wire';
+    END IF;
+    -- SWIFT/BIC: 8 or 11 alphanumeric, no special characters
+    IF NEW.swift_bic IS NULL OR UPPER(NEW.swift_bic) !~ '^[A-Z0-9]{8}([A-Z0-9]{3})?$' THEN
+      RAISE EXCEPTION 'SWIFT/BIC must be 8 or 11 alphanumeric characters';
+    END IF;
+    -- Account number: 6-34 alphanumeric, no special characters
+    IF NEW.bank_account_number IS NULL OR UPPER(REGEXP_REPLACE(NEW.bank_account_number, '\\s+', '', 'g')) !~ '^[A-Z0-9]{6,34}$' THEN
+      RAISE EXCEPTION 'Account number must be 6-34 alphanumeric characters';
+    END IF;
+
+  ELSIF pm = 'bank_transfer' THEN
+    IF NEW.bank_name IS NULL OR TRIM(NEW.bank_name) = '' THEN
+      RAISE EXCEPTION 'Bank name required for bank transfer';
+    END IF;
+    IF NEW.account_holder_name IS NULL OR TRIM(NEW.account_holder_name) = '' THEN
+      RAISE EXCEPTION 'Account holder name required for bank transfer';
+    END IF;
+    -- Account number: 6-34 alphanumeric, no special characters
+    IF NEW.bank_account_number IS NULL OR UPPER(REGEXP_REPLACE(NEW.bank_account_number, '\\s+', '', 'g')) !~ '^[A-Z0-9]{6,34}$' THEN
+      RAISE EXCEPTION 'Account number must be 6-34 alphanumeric characters';
+    END IF;
+
+  ELSIF pm = 'credit_card' THEN
+    -- Card number: 12-19 digits, no special characters
+    IF NEW.bank_account_number IS NULL OR REGEXP_REPLACE(NEW.bank_account_number, '\\s+', '', 'g') !~ '^[0-9]{12,19}$' THEN
+      RAISE EXCEPTION 'Card number must be 12-19 digits';
+    END IF;
+
+  ELSIF pm = 'paypal' THEN
+    -- Identifier must be an email
+    IF NEW.bank_account_number IS NULL OR NEW.bank_account_number !~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$' THEN
+      RAISE EXCEPTION 'PayPal identifier must be a valid email address';
+    END IF;
+
+  ELSE
+    RAISE EXCEPTION 'Unsupported payment method %', NEW.payment_method;
+  END IF;
+
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_validate_provider_bank_details ON provider_bank_details;
+CREATE TRIGGER trg_validate_provider_bank_details
+BEFORE INSERT OR UPDATE ON provider_bank_details
+FOR EACH ROW EXECUTE FUNCTION validate_bank_details();
+
+DROP TRIGGER IF EXISTS trg_validate_customer_bank_details ON customer_bank_details;
+CREATE TRIGGER trg_validate_customer_bank_details
+BEFORE INSERT OR UPDATE ON customer_bank_details
+FOR EACH ROW EXECUTE FUNCTION validate_bank_details();

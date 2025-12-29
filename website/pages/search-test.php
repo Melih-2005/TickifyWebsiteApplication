@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
 
 if (isset($_POST['search'])) {
     $searchEventName = $_POST['search_term'];

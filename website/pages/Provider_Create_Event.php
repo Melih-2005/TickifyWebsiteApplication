@@ -12,7 +12,9 @@
 
 <body>
     <?php 
-    session_start();
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+        session_start();
+    }
     require_once '../includes/config.php';
     $db = connect_db();
 
@@ -26,102 +28,120 @@
         if (!isset($_SESSION['user_id']) || $_SESSION['permission_id'] !== 'provider') {
             $error = 'Unauthorized access';
         } else {
-            $upload_dir = dirname(__DIR__) . '/Images/events/';
-            $max_file_size = 20 * 1024 * 1024; // 20MB
-            $allowed_types = ['image/jpeg', 'image/png', 'image/webp'];
-
-            // Create directory if it doesn't exist
-            if (!is_dir($upload_dir)) {
-                mkdir($upload_dir, 0755, true);
+            // Server-side validation for tickets and totals
+            $totalTickets = isset($_POST['total_tickets']) ? (int)$_POST['total_tickets'] : 0;
+            $numCategories = isset($_POST['num_categories']) ? (int)$_POST['num_categories'] : 0;
+            if ($totalTickets < 1) {
+                $error = 'Total tickets must be at least 1';
+            } elseif ($numCategories < 1 || $numCategories > 4) {
+                $error = 'Number of ticket categories must be between 1 and 4';
+            } else {
+                $allocated = 0;
+                for ($i = 1; $i <= $numCategories; $i++) {
+                    $type = isset($_POST['ticket_type_' . $i]) ? trim($_POST['ticket_type_' . $i]) : '';
+                    $amount = isset($_POST['ticket_amount_' . $i]) ? (int)$_POST['ticket_amount_' . $i] : 0;
+                    $price = isset($_POST['ticket_price_' . $i]) ? (float)$_POST['ticket_price_' . $i] : 0.0;
+                    if ($type === '' || $amount < 1 || $price <= 0) {
+                        $error = 'Each ticket category must have type, amount >= 1, and price > 0';
+                        break;
+                    }
+                    $allocated += $amount;
+                }
+                if (!$error && $allocated !== $totalTickets) {
+                    $error = 'Allocated tickets must exactly match total tickets';
+                }
             }
 
-            $file = $_FILES['event_image'];
+            // Proceed with file handling and DB insert only if no errors
+            if (!$error) {
+                $upload_dir = dirname(__DIR__) . '/Images/events/';
+                $max_file_size = 20 * 1024 * 1024; // 20MB
+                $allowed_types = ['image/jpeg', 'image/png', 'image/webp'];
 
-            // Validate file upload
-            if ($file['error'] !== UPLOAD_ERR_OK) {
-                $error = 'File upload failed';
-            } elseif ($file['size'] > $max_file_size) {
-                $error = 'File too large (max 20MB)';
-            } else {
-                // Check MIME type
-                $file_type = mime_content_type($file['tmp_name']);
-                if (!in_array($file_type, $allowed_types)) {
-                    $error = 'Invalid file type. Only JPG, PNG, WebP allowed';
+                if (!is_dir($upload_dir)) {
+                    mkdir($upload_dir, 0755, true);
+                }
+
+                $file = $_FILES['event_image'];
+
+                if ($file['error'] !== UPLOAD_ERR_OK) {
+                    $error = 'File upload failed';
+                } elseif ($file['size'] > $max_file_size) {
+                    $error = 'File too large (max 20MB)';
                 } else {
-                    // Generate unique filename
-                    $extension = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
-                    $unique_name = 'event_' . uniqid() . '_' . time() . '.' . $extension;
-                    $upload_path = $upload_dir . $unique_name;
-
-                    // Move file
-                    if (move_uploaded_file($file['tmp_name'], $upload_path)) {
-                        // Store relative path in database
-                        $image_path = 'Images/events/' . $unique_name;
-
-                        try {
-                            $db->beginTransaction();
-
-                            $stmt = $db->prepare("
-                                INSERT INTO event (
-                                    event_name, category_id, event_start_time, event_date,
-                                    event_location_name, event_country, event_city, event_postalcode,
-                                    event_street_name, event_street_number, event_description,
-                                    total_tickets, host_id, event_image, event_status
-                                ) VALUES (
-                                    :name, :category, :time, :date,
-                                    :location, :country, :city, :postal,
-                                    :street, :number, :description,
-                                    :tickets, :host, :image, 'active'
-                                ) RETURNING event_id
-                            ");
-
-                            $stmt->execute([
-                                ':name' => $_POST['event_name'],
-                                ':category' => $_POST['category_id'],
-                                ':time' => $_POST['event_start_time'],
-                                ':date' => $_POST['event_date'],
-                                ':location' => $_POST['location_name'],
-                                ':country' => $_POST['country'],
-                                ':city' => $_POST['city'],
-                                ':postal' => $_POST['postal_code'],
-                                ':street' => $_POST['street'],
-                                ':number' => $_POST['street_number'],
-                                ':description' => $_POST['event_description'],
-                                ':tickets' => (int)$_POST['total_tickets'],
-                                ':host' => $_SESSION['user_id'],
-                                ':image' => $image_path
-                            ]);
-
-                            $event_id = $stmt->fetchColumn();
-
-                            // Insert ticket types
-                            $numCategories = (int)$_POST['num_categories'];
-                            $ticketTypeStmt = $db->prepare("
-                                INSERT INTO ticket_type (event_id, ticket_type_name, amount_of_tickets, price)
-                                VALUES (:event_id, :type_name, :amount, :price)
-                            ");
-
-                            for ($i = 1; $i <= $numCategories; $i++) {
-                                $ticketTypeStmt->execute([
-                                    ':event_id' => $event_id,
-                                    ':type_name' => $_POST['ticket_type_' . $i],
-                                    ':amount' => (int)$_POST['ticket_amount_' . $i],
-                                    ':price' => (float)$_POST['ticket_price_' . $i]
-                                ]);
-                            }
-
-                            $db->commit();
-
-                            $success = 'Event created successfully! Redirecting...';
-                            header("Refresh: 2; URL=Provider_Upcoming_Events.php");
-                        } catch (Exception $e) {
-                            $db->rollBack();
-                            $error = 'Database error: ' . $e->getMessage();
-                            // Delete uploaded file if database insert fails
-                            unlink($upload_path);
-                        }
+                    $file_type = mime_content_type($file['tmp_name']);
+                    if (!in_array($file_type, $allowed_types)) {
+                        $error = 'Invalid file type. Only JPG, PNG, WebP allowed';
                     } else {
-                        $error = 'Failed to save file';
+                        $extension = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+                        $unique_name = 'event_' . uniqid() . '_' . time() . '.' . $extension;
+                        $upload_path = $upload_dir . $unique_name;
+
+                        if (move_uploaded_file($file['tmp_name'], $upload_path)) {
+                            $image_path = 'Images/events/' . $unique_name;
+
+                            try {
+                                $db->beginTransaction();
+
+                                $stmt = $db->prepare("
+                                    INSERT INTO event (
+                                        event_name, category_id, event_start_time, event_date,
+                                        event_location_name, event_country, event_city, event_postalcode,
+                                        event_street_name, event_street_number, event_description,
+                                        total_tickets, host_id, event_image, event_status
+                                    ) VALUES (
+                                        :name, :category, :time, :date,
+                                        :location, :country, :city, :postal,
+                                        :street, :number, :description,
+                                        :tickets, :host, :image, 'active'
+                                    ) RETURNING event_id
+                                ");
+
+                                $stmt->execute([
+                                    ':name' => $_POST['event_name'],
+                                    ':category' => $_POST['category_id'],
+                                    ':time' => $_POST['event_start_time'],
+                                    ':date' => $_POST['event_date'],
+                                    ':location' => $_POST['location_name'],
+                                    ':country' => $_POST['country'],
+                                    ':city' => $_POST['city'],
+                                    ':postal' => $_POST['postal_code'],
+                                    ':street' => $_POST['street'],
+                                    ':number' => $_POST['street_number'],
+                                    ':description' => $_POST['event_description'],
+                                    ':tickets' => $totalTickets,
+                                    ':host' => $_SESSION['user_id'],
+                                    ':image' => $image_path
+                                ]);
+
+                                $event_id = $stmt->fetchColumn();
+
+                                $ticketTypeStmt = $db->prepare("
+                                    INSERT INTO ticket_type (event_id, ticket_type_name, amount_of_tickets, price)
+                                    VALUES (:event_id, :type_name, :amount, :price)
+                                ");
+
+                                for ($i = 1; $i <= $numCategories; $i++) {
+                                    $ticketTypeStmt->execute([
+                                        ':event_id' => $event_id,
+                                        ':type_name' => $_POST['ticket_type_' . $i],
+                                        ':amount' => (int)$_POST['ticket_amount_' . $i],
+                                        ':price' => (float)$_POST['ticket_price_' . $i]
+                                    ]);
+                                }
+
+                                $db->commit();
+
+                                $success = 'Event created successfully! Redirecting...';
+                                header("Refresh: 2; URL=Provider_Upcoming_Events.php");
+                            } catch (Exception $e) {
+                                $db->rollBack();
+                                $error = 'Database error: ' . $e->getMessage();
+                                unlink($upload_path);
+                            }
+                        } else {
+                            $error = 'Failed to save file';
+                        }
                     }
                 }
             }
@@ -352,7 +372,7 @@
                             <input type="file" id="event_image" name="event_image" accept="image/jpeg,image/png,image/webp" required onchange="previewImage(this)">
                         </label>
                     </div>
-                    <p class="small-text">Max 5MB. Allowed: JPG, PNG, WebP</p>
+                    <p class="small-text">Max 20MB. Allowed: JPG, PNG, WebP</p>
                     <div id="file_name" class="file-name"></div>
                     <div id="image_preview" class="image-preview"></div>
                 </div>
