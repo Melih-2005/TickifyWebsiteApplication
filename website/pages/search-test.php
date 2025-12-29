@@ -3,26 +3,21 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-if (isset($_POST['search'])) {
-    $searchEventName = $_POST['search_term'];
-    if (isset($_POST['eventDateFilterFrom'])) {
-        $searchEventDateFrom = $_POST['eventDateFilterFrom'];
-    }
-    if (isset($_POST['eventDateFilterTo'])) {
-        $searchEventDateTo = $_POST['eventDateFilterTo'];
-    }
-    if (isset($_POST['eventCityFilter'])) {
-        $searchEventCity = $_POST['eventCityFilter'];
-    }
-    if (isset($_POST['eventCountryFilter'])) {
-        $searchEventCountry = $_POST['eventCountryFilter'];
-    }
-    if (isset($_POST['eventPriceFilter'])) {
-        $searchEventPrice = $_POST['eventPriceFilter'];
-    }
+$orderBy = 'e.event_date ASC';
+
+$request = $_SERVER['REQUEST_METHOD'] === 'POST' ? $_POST : $_GET;
+$hasSearch = isset($request['search']) || !empty($request['search_term']);
+
+if ($hasSearch) {
+    $searchEventName = trim($request['search_term'] ?? '');
+    $searchEventDateFrom = $request['eventDateFilterFrom'] ?? '';
+    $searchEventDateTo = $request['eventDateFilterTo'] ?? '';
+    $searchEventCity = $request['eventCityFilter'] ?? '';
+    $searchEventCountry = $request['eventCountryFilter'] ?? '';
+    $searchEventPrice = $request['eventPriceFilter'] ?? '';
 
     // order by
-    $orderBy = $_POST['orderBy'] ?? 'e.event_date ASC';
+    $orderBy = $request['orderBy'] ?? 'e.event_date ASC';
 
     // whitelist allowed order by values
     $allowedOrderBy = [
@@ -81,7 +76,7 @@ if (isset($_POST['search'])) {
         ");
 
     $stmtQ = $stmt->execute([
-        'searchEventName'     => "%$searchEventName%",
+        'searchEventName'     => '%' . $searchEventName . '%',
         'eventDateFilterFrom' => $searchEventDateFrom ?: '1000-01-01',
         'eventDateFilterTo'   => $searchEventDateTo ?: '3000-12-31',
         'eventCityFilter'     => $searchEventCity ? "%$searchEventCity%" : '%',
@@ -118,7 +113,7 @@ if (isset($_POST['search'])) {
             <h1>Search Page</h1>
         </section>
         <section class="search-page-search-section"> <!-- Filters section -->
-            <form method="POST" action="">
+            <form method="GET" action="">
                 <div class="search-page-search-bar">
                     <div class="search-page-search-bar-input">
                         <input type="text" name="search_term" placeholder="Enter event name" value="<?php echo htmlspecialchars($searchEventName ?? '', ENT_QUOTES, 'UTF-8'); ?>">
@@ -152,10 +147,10 @@ if (isset($_POST['search'])) {
                     <div>
                         <label for="orderBy">Order by:</label>
                         <select name="orderBy" id="orderBy">
-                            <option value="e.event_date ASC">Date Ascending</option>
-                            <option value="e.event_date DESC">Date Descending</option>
-                            <option value="minimum_ticket_price ASC">Price Ascending</option>
-                            <option value="minimum_ticket_price DESC">Price Descending</option>
+                            <option value="e.event_date ASC" <?= $orderBy === 'e.event_date ASC' ? 'selected' : '' ?>>Date Ascending</option>
+                            <option value="e.event_date DESC" <?= $orderBy === 'e.event_date DESC' ? 'selected' : '' ?>>Date Descending</option>
+                            <option value="minimum_ticket_price ASC" <?= $orderBy === 'minimum_ticket_price ASC' ? 'selected' : '' ?>>Price Ascending</option>
+                            <option value="minimum_ticket_price DESC" <?= $orderBy === 'minimum_ticket_price DESC' ? 'selected' : '' ?>>Price Descending</option>
                         </select>
                     </div>
 
@@ -170,7 +165,8 @@ if (isset($_POST['search'])) {
                 if (isset($stmtQ) && isset($stmtcounterQ)) {
                     echo $stmtcounter->fetchColumn() . "</p>";
                     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                        echo "<div class='search-page-card-event'>";
+                        $event_id = (int)$row['event_id'];
+                        echo "<a class='search-page-card-event' href='Event_Details.php?id=" . $event_id . "'>";
 
                         // Left logo / initial
                         echo    "<div class='search-page-card-event-logo'>";
@@ -215,7 +211,7 @@ if (isset($_POST['search'])) {
                         echo        "</p>";
 
                         echo    "</div>"; // .search-page-event-card-content
-                        echo "</div>";     // .search-page-card-event
+                        echo "</a>";     // .search-page-card-event
                     }
                 }
                 ?>
