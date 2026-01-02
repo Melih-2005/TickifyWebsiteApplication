@@ -2,6 +2,10 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+if (!isset($_SESSION['permission_id']) || strtolower((string)$_SESSION['permission_id']) !== 'customer') {
+    header('Location: /pages/sign_in.php');
+    exit;
+}
 ?>
 <!-- Header -->
 <header>
@@ -10,7 +14,7 @@ if (session_status() === PHP_SESSION_NONE) {
         <div class="header-content">
             <div class="logo">Tickify</div>
             <nav>
-                <a href="index.php">Home</a>
+                <a href="/index.php">Home</a>
                 <a href="/pages/aboutUs.php">About Us</a>
                 <a href="/pages/contact.php">Contact Us</a>
             </nav>
