@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Provider - Create Event</title>
-    <link rel="stylesheet" href="../styles/header.css">
     <link rel="stylesheet" href="../styles/common.css">
     <link rel="stylesheet" href="../styles/Provider.css">
     <link rel="stylesheet" href="../styles/Provider_Create_Event.css">
