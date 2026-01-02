@@ -183,7 +183,6 @@ function display_payment_method($value) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bank Details</title>
-    <link rel="stylesheet" href="../styles/header.css">
     <link rel="stylesheet" href="../styles/common.css">
     <link rel="stylesheet" href="../styles/Bank_Details.css">
 </head>
