@@ -2,6 +2,10 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+if (!isset($_SESSION['permission_id']) || strtolower((string)$_SESSION['permission_id']) !== 'provider') {
+    header('Location: /pages/sign_in.php');
+    exit;
+}
 ?>
 <!-- Header -->
 <header>
