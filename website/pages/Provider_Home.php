@@ -16,7 +16,6 @@ if (!isset($_SESSION['user_id']) || $_SESSION['permission_id'] !== 'provider') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Provider Dashboard</title>
-    <link rel="stylesheet" href="../styles/header.css">
     <link rel="stylesheet" href="../styles/common.css">
     <link rel="stylesheet" href="../styles/Provider.css">
 </head>
