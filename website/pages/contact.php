@@ -56,7 +56,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>Contact Us - Tickify</title>
     <link rel="icon" type="image/x-icon" href="/Images/tickify logo squared.png">
     <link rel="stylesheet" href="/styles/contactUs.css">
-    <link rel="stylesheet" href="/styles/footer.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
 </head>
 
