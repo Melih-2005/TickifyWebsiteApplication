@@ -19,7 +19,7 @@ try {
             event_city,
             event_image
         FROM event
-        WHERE event_status = 'active'
+        WHERE event_status = 'approved'
         ORDER BY event_date ASC
         LIMIT 4
     ");
@@ -39,7 +39,6 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tickify - Your Events, Your Tickets</title>
     <link rel="stylesheet" href="/styles/home.css">
-    <link rel="stylesheet" href="/styles/footer.css">
     <link rel="icon" type="image/x-icon" href="/Images/tickify logo squared.png">
 </head>
 

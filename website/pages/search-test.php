@@ -53,7 +53,7 @@ if ($hasSearch) {
             AND t.status = 'not sold'
             LEFT JOIN ticket_type tt
             ON tt.ticket_type_id = t.ticket_type_id
-            WHERE e.event_status = 'active'
+            WHERE e.event_status = 'approved'
             AND e.event_name ILIKE :searchEventName
             
             AND e.event_date BETWEEN :eventDateFilterFrom AND :eventDateFilterTo
@@ -97,7 +97,6 @@ if ($hasSearch) {
     <link rel="icon" type="image/x-icon" href="/Images/tickify logo squared.png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="/styles/search-test.css">
-    <link rel="stylesheet" href="/styles/footer.css">
     <title>Tickify - Search Events</title>
     <script src="/javascript/search-test.js" defer></script>
     <script src="/javascript/price-range-slider.js" defer></script>
