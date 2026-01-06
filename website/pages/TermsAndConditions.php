@@ -12,7 +12,6 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terms & Conditions - Tickify</title>
     <link rel="stylesheet" href="/styles/termsAnsConditions.css">
-    <link rel="stylesheet" href="/styles/footer.css">
 </head>
 
 <body>

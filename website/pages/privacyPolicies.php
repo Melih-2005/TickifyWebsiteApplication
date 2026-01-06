@@ -12,7 +12,6 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policies - Tickify</title>
     <link rel="stylesheet" href="/styles/privacyPolicies.css">
-    <link rel="stylesheet" href="/styles/footer.css">
 </head>
 
 <body>
