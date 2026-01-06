@@ -46,12 +46,12 @@ The platform focuses on a user-friendly experience, reliable event information, 
 - **README.md** – Project documentation.
      
 
-### Start the application
+## Start the application
 
 > [!WARNING]
 > Docker should be installed, if not follow the instructions from [https://docs.docker.com/get-docker/](https://docs.docker.com/get-docker/)
 
-#### Option 1: DevContainer
+### Option 1: DevContainer
 
 1. Open the project in VS Code
 2. Should get a popup to open the project in DevContainer
@@ -66,7 +66,7 @@ The platform focuses on a user-friendly experience, reliable event information, 
 
 
 
-#### Option 2: Docker Compose
+### Option 2: Docker Compose
 
 1. Copy (do not only rename) the `.env-example` and rename the file to `.env`, make sure the leading 'dot' stays there.
     - Files starting with a `.` are automatically hidden on Linux/MacOS, make sure to show hidden files 
