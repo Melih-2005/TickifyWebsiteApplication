@@ -55,7 +55,7 @@ The platform focuses on a user-friendly experience, reliable event information, 
 
 1. Open the project in VS Code
 2. Should get a popup to open the project in DevContainer
-![Devconatiner picture](devconatiner.png "DevContainer")
+![Devconatiner picture](devcontainer.png "DevContainer")
 3. Click "Reopen in Container"
 4. Wait until the container is downloaded and initialized
 5. Open your favorite browser and go to [http://127.0.0.1/](http://127.0.0.1/) or [http://localhost](http://localhost) and it should show a page indicating that everything is working.
