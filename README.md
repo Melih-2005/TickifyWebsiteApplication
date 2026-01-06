@@ -7,25 +7,66 @@ This repository is your group's place to store all files for the implementation 
 This project is a ticketing platform designed for discovering, booking, and managing events. It allows users to browse upcoming concerts, shows, and live events, select seats or ticket categories, and complete secure purchases online.
 The platform focuses on a user-friendly experience, reliable event information, and smooth booking workflows for both customers and event organizers.
 
-## Start the application
+![Homepage picture](homepage.png "Homepage")
 
-There are two ways to start the application, the first option is the recommended way.
+## Features
+
+- **Search Tickets / Events** – Find events and tickets using keywords, categories, or dates.
+- **Buy Tickets** – Purchase tickets securely through a guided checkout process.
+- **Shopping Cart** – Add tickets to the shopping cart, update quantities, or remove items before checkout.
+- **User Login** – Log in with an existing account to access personalized features.
+- **User Registration (Sign Up)** – Create a new account as a customer, provider, or admin.
+- **Logout** – Securely log out of the application.
+- **Wishlist** – Save tickets and events to a wishlist for later purchase.
+- **Role-Based Accounts** – Sign in as **Admin**, **Customer**, or **Provider** with different permissions.
+- **Create Events** – Providers can create and manage events.
+- **Create Tickets** – Providers can create and manage tickets for their events.
+- **Admin Management** – Admin users can manage users, events, and platform settings.
+
+
+
+
+## Projekt Structure
+
+.
+├── .devcontainer/          # Docker container configuration
+├── website/                # Main application directory
+│   ├── Database/          # SQL scripts and schemas
+│   │   ├── Group_5_all_SQL.sql
+│   │   └── Group_5_mock_data.sql
+│   ├── Images/            # Static image assets
+│   ├── includes/          # PHP includes and utilities
+│   ├── javascript/        # Client-side scripts
+│   ├── pages/             # Application pages
+│   ├── styles/            # CSS stylesheets
+│   └── index.php          # Application entry point
+├── .env                   # Environment variables (git-ignored)
+├── .env-example           # Environment template
+├── .gitignore            # Git ignore rules
+├── compose.yml           # Docker Compose configuration
+└── README.md             
+
+### Start the application
 
 > [!WARNING]
 > Docker should be installed, if not follow the instructions from [https://docs.docker.com/get-docker/](https://docs.docker.com/get-docker/)
 
-### Option 1: DevContainer
+#### Option 1: DevContainer
 
 1. Open the project in VS Code
 2. Should get a popup to open the project in DevContainer
-![Homepage picture](homepage.png "Homepage")
+![Devconatiner picture](devconatiner.png "DevContainer")
 3. Click "Reopen in Container"
 4. Wait until the container is downloaded and initialized
 5. Open your favorite browser and go to [http://127.0.0.1/](http://127.0.0.1/) or [http://localhost](http://localhost) and it should show a page indicating that everything is working.
     - If not, ask one of the student assistants/lecturers for help
 5. Start working in the `website` directory
 
-### Option 2: Docker Compose
+
+
+
+
+#### Option 2: Docker Compose
 
 1. Copy (do not only rename) the `.env-example` and rename the file to `.env`, make sure the leading 'dot' stays there.
     - Files starting with a `.` are automatically hidden on Linux/MacOS, make sure to show hidden files 
