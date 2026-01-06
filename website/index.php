@@ -19,7 +19,7 @@ try {
             event_city,
             event_image
         FROM event
-        WHERE event_status = 'active'
+        WHERE event_status = 'approved'
         ORDER BY event_date ASC
         LIMIT 4
     ");
