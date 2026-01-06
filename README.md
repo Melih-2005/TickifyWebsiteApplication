@@ -1,4 +1,6 @@
-# Template for project 1
+# About the project
+
+
 
 This repository is your group's place to store all files for the implementation phase of Project 1. The Analysis and Design artefacts are still stored on OneDrive, which you have worked with the past weeks.
 
@@ -25,7 +27,7 @@ There are two ways to start the application, the first option is the recommended
 
 1. Open the project in VS Code
 2. Should get a popup to open the project in DevContainer
-![DevContainer pop-up](devcontainer.png "DevContainer")
+![DevContainer pop-up](homepage.png "DevContainer")
 3. Click "Reopen in Container"
 4. Wait until the container is downloaded and initialized
 5. Open your favorite browser and go to [http://127.0.0.1/](http://127.0.0.1/) or [http://localhost](http://localhost) and it should show a page indicating that everything is working.
