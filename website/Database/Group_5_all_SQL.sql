@@ -289,20 +289,6 @@ CREATE TABLE contact_form (
 );
 
 -- ===========================================================
---  CONTACT FORM SUBMISSIONS
--- ===========================================================
-CREATE TABLE contact_form (
-  contact_id SERIAL PRIMARY KEY,
-  name VARCHAR(128) NOT NULL,
-  email VARCHAR(128) NOT NULL,
-  message TEXT NOT NULL,
-  submitted_at TIMESTAMPTZ DEFAULT NOW(),
-  CONSTRAINT chk_contact_email_format CHECK (
-    email ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
-  )
-);
-
--- ===========================================================
 --  PAYMENT
 -- ===========================================================
 CREATE TABLE payment (
