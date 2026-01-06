@@ -1,20 +1,11 @@
-# About the project
+# About the project Tickify
 
 
 
 This repository is your group's place to store all files for the implementation phase of Project 1. The Analysis and Design artefacts are still stored on OneDrive, which you have worked with the past weeks.
 
-You are free to re-structure the files in the `website` directory to your liking, but make sure that you have a system and it's not chaotic!
-
-If you are unsure, just use the template as given. Your repository is structured the following way:
-
-`./website`: html/php files
-
-`./website/images`: images
-
-`./website/styles`: css files
-
-You can create more folders if you need them! Separate images from music files, find a good place to store documentation that you may need, and so on!
+This project is a ticketing platform designed for discovering, booking, and managing events. It allows users to browse upcoming concerts, shows, and live events, select seats or ticket categories, and complete secure purchases online.
+The platform focuses on a user-friendly experience, reliable event information, and smooth booking workflows for both customers and event organizers.
 
 ## Start the application
 
@@ -27,7 +18,7 @@ There are two ways to start the application, the first option is the recommended
 
 1. Open the project in VS Code
 2. Should get a popup to open the project in DevContainer
-![DevContainer pop-up](homepage.png "DevContainer")
+![Homepage picture](homepage.png "Homepage")
 3. Click "Reopen in Container"
 4. Wait until the container is downloaded and initialized
 5. Open your favorite browser and go to [http://127.0.0.1/](http://127.0.0.1/) or [http://localhost](http://localhost) and it should show a page indicating that everything is working.
