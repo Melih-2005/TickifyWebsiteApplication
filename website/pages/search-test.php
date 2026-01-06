@@ -53,7 +53,7 @@ if ($hasSearch) {
             AND t.status = 'not sold'
             LEFT JOIN ticket_type tt
             ON tt.ticket_type_id = t.ticket_type_id
-            WHERE e.event_status = 'active'
+            WHERE e.event_status = 'approved'
             AND e.event_name ILIKE :searchEventName
             
             AND e.event_date BETWEEN :eventDateFilterFrom AND :eventDateFilterTo
