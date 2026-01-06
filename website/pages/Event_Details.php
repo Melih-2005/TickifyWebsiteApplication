@@ -63,7 +63,7 @@ if (!$event_id) {
             LEFT JOIN ticket t ON t.event_id = e.event_id
             LEFT JOIN ticket_type tt ON tt.ticket_type_id = t.ticket_type_id
             WHERE e.event_id = :event_id
-            AND e.event_status = 'active'
+            AND e.event_status = 'approved'
             GROUP BY e.event_id, ec.category_name, ua.first_name, ua.last_name, ua.company_name
         ");
         $stmt->execute(['event_id' => $event_id]);
