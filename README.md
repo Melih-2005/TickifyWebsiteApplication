@@ -26,25 +26,25 @@ The platform focuses on a user-friendly experience, reliable event information, 
 
 
 
-## Projekt Structure
+## Folder Structure
 
-.
-├── .devcontainer/          # Docker container configuration
-├── website/                # Main application directory
-│   ├── Database/          # SQL scripts and schemas
-│   │   ├── Group_5_all_SQL.sql
-│   │   └── Group_5_mock_data.sql
-│   ├── Images/            # Static image assets
-│   ├── includes/          # PHP includes and utilities
-│   ├── javascript/        # Client-side scripts
-│   ├── pages/             # Application pages
-│   ├── styles/            # CSS stylesheets
-│   └── index.php          # Application entry point
-├── .env                   # Environment variables (git-ignored)
-├── .env-example           # Environment template
-├── .gitignore            # Git ignore rules
-├── compose.yml           # Docker Compose configuration
-└── README.md             
+- **.devcontainer/** – Configuration for the development Docker container.
+- **website/** – Main application directory containing the core source code.
+  - **Database/** – SQL scripts, schemas, and mock data for the database.
+    - `Group_5_all_SQL.sql` – Complete database schema.
+    - `Group_5_mock_data.sql` – Sample data for development and testing.
+  - **Images/** – Static image assets used in the application.
+  - **includes/** – Reusable PHP components and utility functions.
+  - **javascript/** – Client-side JavaScript files.
+  - **pages/** – Application pages and views.
+  - **styles/** – CSS stylesheets for layout and design.
+  - **index.php** – Main entry point of the application.
+- **.env** – Environment variables (excluded from version control).
+- **.env-example** – Example environment configuration file.
+- **.gitignore** – Git rules for ignored files and folders.
+- **compose.yml** – Docker Compose configuration for local development.
+- **README.md** – Project documentation.
+     
 
 ### Start the application
 
