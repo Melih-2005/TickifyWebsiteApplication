@@ -76,7 +76,7 @@ try {
     } else {
         // NO, no user is logged in.
         // Show them a generic message or a login prompt.
-        echo "<div style='text-align: center;'>";
+        echo "<div style='text-align: center; color: white;'>";
         echo "<h1>Welcome, Guest!</h1>";
         echo "<p>Please ";
         echo "<a href='/pages/sign_in.php'>log in</a>";
@@ -159,7 +159,7 @@ try {
             <!-- Rechte Sidebar -->
             <div class="sidebar">
                 <h3>News</h3>
-                <p>Mo hat PR1 nicht bestanden</p>
+                <p></p>
             </div>
 
         </div>
