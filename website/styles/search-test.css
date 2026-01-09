@@ -3,10 +3,13 @@ body {
     padding: 0;
     font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     color: #ffffff;
-    /*background-color: #140088;*/
-
     background: linear-gradient(90deg, #ba4bff 10%, #28ccc7 100%);
     min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
 .search-page-title-section {
@@ -17,7 +20,6 @@ body {
     background-color: #5c487c7e;
     border-bottom: 1px solid #e0e0e0;
 }
-
 
 .search-page-search-section {
     --search-bar-width: 92vw;
@@ -31,7 +33,8 @@ body {
     width: var(--search-bar-width);
 }
 
-.search-page-search-section button {
+.search-page-search-section button,
+.search-page-actions button {
     padding: 1vh 2vw;
     background: linear-gradient(45deg, #667eea, #764ba2);
     color: white;
@@ -55,91 +58,103 @@ body {
     padding: 0.5vh 0.5vw;
     width: calc(var(--search-bar-width) - 2.5vw);
     height: var(--search-bar-height);
-
 }
 
-.search-page-search-bar-logo {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.search-page-search-bar-input {
-    width: calc(var(--search-bar-width) * 0.9);
-}
-
-.search-page-search-bar-input input {
-    width: 100%;
+.search-page-search-bar input {
+    flex: 1;
     padding: 1vh;
     border: none;
-    border-radius: 2vw 0 0 2vw;
+    border-radius: 2vw;
     font-size: 1rem;
     outline: none;
     background-color: rgba(255, 255, 255, 0.8);
-    font-size: 1rem;
-
 }
 
-.filters {
-    animation: collapseFilters 0.3s forwards;
+.search-page-visible-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
 }
 
-@keyframes collapseFilters {
-    0% {
-        max-height: auto;
-        opacity: 1;
-    }
-
-    100% {
-        max-height: 0;
-        opacity: 0;
-    }
-}
-
-.filters.active {
+.search-page-visible-filters .field,
+.filters .field {
     display: flex;
-    padding: 1vh 1vw;
-    align-self: start;
-    animation: expandFilters 0.3s forwards;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 10px;
+    border-radius: 10px;
 }
 
-@keyframes expandFilters {
-    0% {
-        height: 0;
-        opacity: 0;
-    }
+.field input,
+.field select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
 
-    100% {
-        max-height: auto;
-        opacity: 1;
-    }
+.checkbox-field {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-page-advanced {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
 }
 
 .collapsible {
     background-color: #777;
     color: white;
     cursor: pointer;
-    padding: 18px;
+    padding: 12px;
     border: none;
     text-align: left;
     outline: none;
     font-weight: bold;
+    border-radius: 10px;
+    display: inline-block;
+    margin: 0 auto;
+}
+
+.filters {
+    display: none;
+    margin-top: 8px;
+    gap: 10px;
+}
+
+.filters.active {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.search-page-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
 }
 
 .search-page-search-results-section {
     margin: 3vh 3vw 3vh 3vw;
     border-radius: 5vw 5vw;
     padding: 2vh 2vw;
-    /*background-color: #140088;*/
     background-color: #1e1e2f00;
     backdrop-filter: blur(0.1vh);
     border: 1px solid #e0e0e0;
 }
 
+.search-page-results-container h2 {
+    margin: 0 0 8px;
+}
+
 .search-page-card-event {
-    display: flex;
+    display: grid;
+    grid-template-columns: 80px 1fr;
     gap: 16px;
     padding: 16px 20px;
     margin: 12px 0;
@@ -156,8 +171,8 @@ body {
 }
 
 .search-page-card-event-logo {
-    flex: 0 0 80px;
     height: 80px;
+    width: 80px;
     border-radius: 12px;
     background: linear-gradient(135deg, #667eea, #764ba2);
     display: flex;
@@ -169,17 +184,20 @@ body {
 }
 
 .search-page-event-card-content {
-    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
 }
 
 .search-page-event-title-row {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: flex-start;
     gap: 12px;
+}
+
+.title-block p {
+    margin: 0;
 }
 
 .search-page-event-title {
@@ -188,48 +206,93 @@ body {
     margin: 0;
 }
 
+.search-page-event-subtitle {
+    color: #d0c8e6;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.price-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+    min-width: 150px;
+}
+
 .search-page-event-price {
-    font-size: 0.95rem;
     font-weight: 600;
     color: #10b981;
-    /* green */
     white-space: nowrap;
 }
 
 .search-page-event-price.missing {
     color: #9ca3af;
-    /* gray for N/A */
 }
 
-.search-page-event-description {
-    font-size: 0.9rem;
-    color: #f4d6d6;
-    margin: 0;
-}
-
-.search-page-event-meta {
+.ticket-type-chip {
+    background: rgba(255, 255, 255, 0.1);
+    color: #dcdcdc;
+    padding: 4px 8px;
+    border-radius: 8px;
     font-size: 0.85rem;
-    color: #9ca3b1;
-    margin: 0;
 }
 
-
-.container {
+.search-page-event-row {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     gap: 12px;
+    color: #dcdcdc;
+    font-size: 0.95rem;
 }
 
-.container label {
-    font-weight: bold;
+.search-page-event-meta-strong {
+    color: #ffffff;
+    font-weight: 600;
 }
 
-.container input,
-.container select {
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 1rem;
-    width: fit-content;
+.search-page-event-meta-badge {
+    background: rgba(255, 255, 255, 0.1);
+    color: #10b981;
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.search-page-event-meta-badge.muted {
+    color: #9ca3af;
+}
+
+.search-page-event-row.secondary {
     align-items: center;
+}
+
+.pill {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.pill-status.pill-approved,
+.pill-status.pill-active {
+    color: #22d3a2;
+}
+
+.pill-status.pill-cancelled,
+.pill-status.pill-deleted {
+    color: #fca5a5;
+}
+
+@media (max-width: 768px) {
+    .search-page-search-bar {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .search-page-card-event {
+        grid-template-columns: 1fr;
+    }
 }
