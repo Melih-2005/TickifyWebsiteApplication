@@ -56,12 +56,11 @@ if (!$event_id) {
                 ua.last_name,
                 ua.company_name,
                 MIN(tt.price) AS minimum_price,
-                COUNT(CASE WHEN t.status = 'not sold' THEN 1 END) AS available_tickets
+                SUM(tt.amount_of_tickets - COALESCE((SELECT COUNT(*) FROM ticket t WHERE t.ticket_type_id = tt.ticket_type_id AND t.status != 'not sold'), 0)) AS available_tickets
             FROM event e
             JOIN event_category ec ON e.category_id = ec.category_id
             JOIN user_account ua ON e.host_id = ua.user_id
-            LEFT JOIN ticket t ON t.event_id = e.event_id
-            LEFT JOIN ticket_type tt ON tt.ticket_type_id = t.ticket_type_id
+            LEFT JOIN ticket_type tt ON tt.event_id = e.event_id
             WHERE e.event_id = :event_id
             AND e.event_status = 'approved'
             GROUP BY e.event_id, ec.category_name, ua.first_name, ua.last_name, ua.company_name
@@ -78,13 +77,9 @@ if (!$event_id) {
                     tt.ticket_type_name,
                     tt.price,
                     tt.amount_of_tickets,
-                    COUNT(CASE WHEN t.status = 'not sold' THEN 1 END) AS available_tickets
+                    (tt.amount_of_tickets - COALESCE((SELECT COUNT(*) FROM ticket t WHERE t.ticket_type_id = tt.ticket_type_id AND t.status != 'not sold'), 0)) AS available_tickets
                 FROM ticket_type tt
-                LEFT JOIN ticket t
-                    ON t.ticket_type_id = tt.ticket_type_id
-                    AND t.status = 'not sold'
                 WHERE tt.event_id = :event_id
-                GROUP BY tt.ticket_type_id, tt.ticket_type_name, tt.price, tt.amount_of_tickets
                 ORDER BY tt.price ASC
             ");
             $ticket_stmt->execute(['event_id' => $event_id]);
