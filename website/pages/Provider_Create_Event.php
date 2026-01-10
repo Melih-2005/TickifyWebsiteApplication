@@ -92,7 +92,7 @@
                                         :name, :category, :time, :date,
                                         :location, :country, :city, :postal,
                                         :street, :number, :description,
-                                        :tickets, :host, :image, 'active'
+                                        :tickets, :host, :image, 'approved'
                                     ) RETURNING event_id
                                 ");
 
