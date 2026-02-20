@@ -1,3 +1,11 @@
+# 🇺🇸 Preface
+I have transferred this project from my university GitHub account to my private portfolio to centralize my practical work. It showcases the development of a complete **Full-Stack application**, featuring a responsive frontend **(HTML/CSS)**, robust server-side logic **(PHP)**, and persistent data management with **PostgreSQL**, all orchestrated within a modern **Docker** environment.
+
+# 🇩🇪 Vorwort
+Dieses Projekt habe ich von meinem universitären GitHub-Account in mein privates Portfolio übernommen, um meine praktischen Arbeiten zentral zu präsentieren. Es demonstriert die Entwicklung einer vollständigen **Full-Stack-Anwendung**: Von der responsiven Benutzeroberfläche **(HTML/CSS)** über die serverseitige Logik **(PHP)** bis hin zur strukturierten Datenhaltung in **PostgreSQL**, voll integriert in eine **Docker**-Infrastruktur.
+
+---
+
 # About the project Tickify
 
 
